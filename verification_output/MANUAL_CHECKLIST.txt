@@ -1,0 +1,196 @@
+PEST DICT MANUAL VERIFICATION CHECKLIST
+============================================================
+Auto-verified: Scientific (GBIF) + English (EPPO)
+Manual needed: Hindi (NCIPM/ICAR) + Punjabi (PAU)
+============================================================
+
+──────────────────────────────────────────────────
+APHID
+Scientific: aphid
+
+  ➕ English — EPPO suggests adding:
+    [ ] aphid
+    [ ] aphids
+    [ ] bird cherry-oat aphid
+    [ ] black bean aphid
+    [ ] cabbage aphid
+    [ ] corn leaf aphid
+    [ ] cotton aphid
+    [ ] grain aphid
+    [ ] greenfly
+    [ ] melon aphid
+    [ ] peach-potato aphid
+    [ ] rose aphid
+
+──────────────────────────────────────────────────
+WHITEFLY
+Scientific: whitefly
+
+  ➕ English — EPPO suggests adding:
+    [ ] cotton whitefly
+    [ ] glasshouse whitefly
+    [ ] silverleaf whitefly
+    [ ] sweet potato whitefly
+    [ ] tobacco whitefly
+    [ ] whitefly
+
+──────────────────────────────────────────────────
+STEM BORER
+Scientific: stem borer
+
+  ➕ English — EPPO suggests adding:
+    [ ] maize stalk borer
+    [ ] pink stem borer
+    [ ] spotted stem borer
+    [ ] stem borer
+    [ ] striped stem borer
+
+──────────────────────────────────────────────────
+FALL ARMYWORM
+Scientific: fall armyworm
+
+  ➕ English — EPPO suggests adding:
+    [ ] FAW
+    [ ] fall armyworm
+
+──────────────────────────────────────────────────
+THRIPS
+Scientific: thrips
+
+  ➕ English — EPPO suggests adding:
+    [ ] chilli thrips
+    [ ] melon thrips
+    [ ] onion thrips
+    [ ] thrips
+    [ ] tobacco thrips
+    [ ] western flower thrips
+
+──────────────────────────────────────────────────
+LEAFHOPPER
+Scientific: leafhopper
+
+──────────────────────────────────────────────────
+MITE
+Scientific: mite
+
+  ➕ English — EPPO suggests adding:
+    [ ] broad mite
+    [ ] cyclamen mite
+    [ ] red spider mite
+    [ ] russet mite
+    [ ] spider mite
+    [ ] two-spotted spider mite
+    [ ] yellow mite
+
+──────────────────────────────────────────────────
+BOLLWORM
+Scientific: bollworm
+
+──────────────────────────────────────────────────
+CUTWORM
+Scientific: cutworm
+
+──────────────────────────────────────────────────
+MEALYBUG
+Scientific: mealybug
+
+──────────────────────────────────────────────────
+TERMITE
+Scientific: termite
+
+──────────────────────────────────────────────────
+GRASSHOPPER
+Scientific: grasshopper
+
+──────────────────────────────────────────────────
+WEEVIL
+Scientific: weevil
+
+──────────────────────────────────────────────────
+SHOOT FLY
+Scientific: shoot fly
+
+──────────────────────────────────────────────────
+GALL MIDGE
+Scientific: gall midge
+
+──────────────────────────────────────────────────
+LEAF MINER
+Scientific: leaf miner
+
+──────────────────────────────────────────────────
+SCALE INSECT
+Scientific: scale insect
+
+──────────────────────────────────────────────────
+POD BORER
+Scientific: pod borer
+
+──────────────────────────────────────────────────
+FRUIT BORER
+Scientific: fruit borer
+
+──────────────────────────────────────────────────
+HESSIAN FLY
+Scientific: hessian fly
+
+──────────────────────────────────────────────────
+HAIRY CATERPILLAR
+Scientific: hairy caterpillar
+
+──────────────────────────────────────────────────
+NEMATODE
+Scientific: nematode
+
+──────────────────────────────────────────────────
+SUGARCANE PYRILLA
+Scientific: sugarcane pyrilla
+
+──────────────────────────────────────────────────
+RICE HISPA
+Scientific: rice hispa
+
+──────────────────────────────────────────────────
+PINK STEM BORER
+Scientific: pink stem borer
+
+──────────────────────────────────────────────────
+BLISTER BEETLE
+Scientific: blister beetle
+
+──────────────────────────────────────────────────
+SEMILOOPER
+Scientific: semilooper
+
+──────────────────────────────────────────────────
+SAWFLY
+Scientific: sawfly
+
+──────────────────────────────────────────────────
+RICE CASEWORM
+Scientific: rice caseworm
+
+──────────────────────────────────────────────────
+LEAF ROLLER
+Scientific: leaf roller
+
+──────────────────────────────────────────────────
+BARK BORER
+Scientific: bark borer
+
+──────────────────────────────────────────────────
+DEFOLIATOR
+Scientific: defoliator
+
+──────────────────────────────────────────────────
+STINK BUG
+Scientific: stink bug
+
+──────────────────────────────────────────────────
+FLEA BEETLE
+Scientific: flea beetle
+
+──────────────────────────────────────────────────
+STORAGE PEST
+Scientific: storage pest
+

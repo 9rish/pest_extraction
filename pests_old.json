@@ -1,0 +1,1004 @@
+{
+
+  "aphid": {
+    "english": [
+      "aphid", "aphids", "aphis", "plant louse", "plant lice",
+      "greenfly", "blackfly", "woolly aphid", "cabbage aphid",
+      "mustard aphid", "wheat aphid", "soybean aphid", "cotton aphid"
+    ],
+    "scientific": [
+      "aphis gossypii", "myzus persicae", "lipaphis erysimi",
+      "rhopalosiphum maidis", "sitobion avenae"
+    ],
+    "hindi_devanagari": [
+      "माहू", "माहु", "चेपा", "तेला", "हरा तेला", "रस चूसक कीट"
+    ],
+    "hindi_roman": [
+      "mahu", "mahua", "chepa", "tela", "hara tela", "ras chusak"
+    ],
+    "punjabi_gurmukhi": [
+      "ਮਾਹੂ", "ਚੇਪਾ", "ਤੇਲਾ"
+    ],
+    "punjabi_roman": [
+      "mahu punjabi", "chepa punjabi", "tela punjabi"
+    ]
+  },
+
+  "whitefly": {
+    "english": [
+      "whitefly", "white fly", "white-fly", "whiteflies",
+      "tobacco whitefly", "silverleaf whitefly", "cotton whitefly"
+    ],
+    "scientific": [
+      "bemisia tabaci", "trialeurodes vaporariorum"
+    ],
+    "hindi_devanagari": [
+      "सफेद मक्खी", "सफ़ेद मक्खी"
+    ],
+    "hindi_roman": [
+      "safed makhi", "safed makkhi"
+    ],
+    "punjabi_gurmukhi": [
+      "ਚਿੱਟੀ ਮੱਖੀ", "ਸਫੇਦ ਮੱਖੀ"
+    ],
+    "punjabi_roman": [
+      "chitti makhi", "safed makhi punjabi"
+    ]
+  },
+
+  "jassid": {
+    "english": [
+      "jassid", "jassids", "leafhopper", "leaf hopper",
+      "green leafhopper", "cotton leafhopper"
+    ],
+    "scientific": [
+      "empoasca flavescens", "amrasca biguttula"
+    ],
+    "hindi_devanagari": [
+      "हरा तेला", "हरा मच्छर", "पत्ती फुदका"
+    ],
+    "hindi_roman": [
+      "hara tela", "hara macchar", "patti fudka"
+    ],
+    "punjabi_gurmukhi": [
+      "ਹਰਾ ਤੇਲਾ", "ਪੱਤੀ ਫੁਦਕਾ"
+    ],
+    "punjabi_roman": [
+      "hara tela punjabi", "patti fudka punjabi"
+    ]
+  },
+
+  "thrips": {
+    "english": [
+      "thrips", "thrip", "onion thrips", "chilli thrips",
+      "western flower thrips", "flower thrips"
+    ],
+    "scientific": [
+      "thrips tabaci", "scirtothrips dorsalis", "frankliniella occidentalis"
+    ],
+    "hindi_devanagari": [
+      "थ्रिप्स", "चूर्णपाद", "प्याज थ्रिप्स"
+    ],
+    "hindi_roman": [
+      "thrips hindi", "churnapad", "pyaj thrips"
+    ],
+    "punjabi_gurmukhi": [
+      "ਥ੍ਰਿਪਸ"
+    ],
+    "punjabi_roman": [
+      "thrips punjabi"
+    ]
+  },
+
+  "mite": {
+    "english": [
+      "mite", "mites", "spider mite", "red spider mite", "red mite",
+      "yellow mite", "broad mite", "russet mite", "two spotted mite"
+    ],
+    "scientific": [
+      "tetranychus urticae", "panonychus ulmi", "polyphagotarsonemus latus"
+    ],
+    "hindi_devanagari": [
+      "माइट", "घुन", "लाल मकड़ी", "लाल घुन", "पीला घुन"
+    ],
+    "hindi_roman": [
+      "mite hindi", "ghun", "lal makdi", "lal ghun", "pila ghun"
+    ],
+    "punjabi_gurmukhi": [
+      "ਮਾਈਟ", "ਘੁਣ", "ਲਾਲ ਮੱਕੜੀ"
+    ],
+    "punjabi_roman": [
+      "mait punjabi", "ghun punjabi", "lal makkdi punjabi"
+    ]
+  },
+
+  "mealy bug": {
+    "english": [
+      "mealy bug", "mealybug", "mealy bugs", "mealybugs",
+      "cotton mealybug", "papaya mealybug"
+    ],
+    "scientific": [
+      "phenacoccus solenopsis", "maconellicoccus hirsutus"
+    ],
+    "hindi_devanagari": [
+      "मिली बग", "आटे का कीड़ा", "सफेद कीड़ा"
+    ],
+    "hindi_roman": [
+      "mili bag", "aate ka kida", "safed kida"
+    ],
+    "punjabi_gurmukhi": [
+      "ਮੀਲੀ ਬੱਗ"
+    ],
+    "punjabi_roman": [
+      "mealy bug punjabi", "meeli bag punjabi"
+    ]
+  },
+
+  "scale insect": {
+    "english": [
+      "scale insect", "scale insects", "soft scale", "armoured scale",
+      "hard scale", "cottony cushion scale"
+    ],
+    "scientific": [
+      "icerya purchasi", "coccus hesperidum", "saissetia oleae"
+    ],
+    "hindi_devanagari": [
+      "शल्क कीट", "छिलका कीट"
+    ],
+    "hindi_roman": [
+      "shalak keet", "chhilka keet"
+    ],
+    "punjabi_gurmukhi": [
+      "ਸ਼ੈਲ ਕੀਟ"
+    ],
+    "punjabi_roman": [
+      "shell keet punjabi"
+    ]
+  },
+
+  "brown plant hopper": {
+    "english": [
+      "brown plant hopper", "bph", "planthopper", "plant hopper",
+      "whitebacked planthopper"
+    ],
+    "scientific": [
+      "nilaparvata lugens", "sogatella furcifera"
+    ],
+    "hindi_devanagari": [
+      "भूरा फुदका", "धान का फुदका"
+    ],
+    "hindi_roman": [
+      "bhura fudka", "dhan ka fudka"
+    ],
+    "punjabi_gurmukhi": [
+      "ਭੂਰਾ ਫੁਦਕਾ"
+    ],
+    "punjabi_roman": [
+      "bhura fudka punjabi"
+    ]
+  },
+
+  "mango hopper": {
+    "english": [
+      "mango hopper", "mango leaf hopper"
+    ],
+    "scientific": [
+      "amritodus atkinsoni", "idioscopus niveosparsus"
+    ],
+    "hindi_devanagari": [
+      "आम का भुनगा", "आम तेला"
+    ],
+    "hindi_roman": [
+      "aam ka bhunga", "aam tela"
+    ],
+    "punjabi_gurmukhi": [
+      "ਅੰਬ ਦਾ ਤੇਲਾ"
+    ],
+    "punjabi_roman": [
+      "amb da tela punjabi"
+    ]
+  },
+
+  "citrus psylla": {
+    "english": [
+      "citrus psylla", "asian citrus psyllid", "psyllid"
+    ],
+    "scientific": [
+      "diaphorina citri"
+    ],
+    "hindi_devanagari": [
+      "नींबू सिला", "खट्टे का सिला"
+    ],
+    "hindi_roman": [
+      "nimbu sila", "khatte ka sila"
+    ],
+    "punjabi_gurmukhi": [
+      "ਨਿੰਬੂ ਦਾ ਸਿੱਲਾ"
+    ],
+    "punjabi_roman": [
+      "nimbu da silla punjabi"
+    ]
+  },
+
+  "stem borer": {
+    "english": [
+      "stem borer", "stemborer", "stem-borer", "stalk borer",
+      "maize stem borer", "rice stem borer", "sugarcane stem borer"
+    ],
+    "scientific": [
+      "chilo partellus", "chilo suppressalis", "sesamia inferens",
+      "busseola fusca", "diatraea saccharalis", "scirpophaga incertulas"
+    ],
+    "hindi_devanagari": [
+      "तना छेदक", "तनाछेदक", "तना बेधक", "तना छिद्रक"
+    ],
+    "hindi_roman": [
+      "tana chedak", "tana borer", "tana bedhak", "tana chhidrak"
+    ],
+    "punjabi_gurmukhi": [
+      "ਤਣਾ ਵੇਧਕ", "ਤਣੇ ਦਾ ਕੀੜਾ"
+    ],
+    "punjabi_roman": [
+      "tana vedhak", "tane da keera"
+    ]
+  },
+
+  "yellow stem borer": {
+    "english": [
+      "yellow stem borer", "rice stem borer"
+    ],
+    "scientific": [
+      "scirpophaga incertulas", "tryporyza incertulas"
+    ],
+    "hindi_devanagari": [
+      "पीला तना छेदक"
+    ],
+    "hindi_roman": [
+      "pila tana chedak"
+    ],
+    "punjabi_gurmukhi": [
+      "ਪੀਲਾ ਤਣਾ ਵੇਧਕ"
+    ],
+    "punjabi_roman": [
+      "peela tana vedhak punjabi"
+    ]
+  },
+
+  "spotted stem borer": {
+    "english": [
+      "spotted stem borer", "maize borer"
+    ],
+    "scientific": [
+      "chilo partellus"
+    ],
+    "hindi_devanagari": [
+      "चित्तीदार तना छेदक"
+    ],
+    "hindi_roman": [
+      "chitteedar tana chedak"
+    ],
+    "punjabi_gurmukhi": [
+      "ਚਿੱਤਰੀਦਾਰ ਤਣਾ ਵੇਧਕ"
+    ],
+    "punjabi_roman": [
+      "chittrdar tana vedhak punjabi"
+    ]
+  },
+
+  "pink stem borer": {
+    "english": [
+      "pink stem borer", "pink borer"
+    ],
+    "scientific": [
+      "sesamia inferens"
+    ],
+    "hindi_devanagari": [
+      "गुलाबी तना छेदक"
+    ],
+    "hindi_roman": [
+      "gulabi tana chedak"
+    ],
+    "punjabi_gurmukhi": [
+      "ਗੁਲਾਬੀ ਤਣਾ ਵੇਧਕ"
+    ],
+    "punjabi_roman": [
+      "gulabi tana vedhak punjabi"
+    ]
+  },
+
+  "armyworm": {
+    "english": [
+      "armyworm", "army worm", "fall armyworm", "faw",
+      "common armyworm", "beet armyworm", "oriental armyworm"
+    ],
+    "scientific": [
+      "spodoptera frugiperda", "spodoptera exempta",
+      "mythimna separata", "leucania separata"
+    ],
+    "hindi_devanagari": [
+      "इल्ली", "सेना कीड़ा", "मक्का इल्ली", "फौजी इल्ली"
+    ],
+    "hindi_roman": [
+      "illi", "sena keeda", "makka illi", "fauji illi"
+    ],
+    "punjabi_gurmukhi": [
+      "ਸੈਨਾ ਕੀੜਾ", "ਫ਼ੌਜੀ ਕੀੜਾ"
+    ],
+    "punjabi_roman": [
+      "sena keera punjabi", "fauji keera punjabi"
+    ]
+  },
+
+  "caterpillar": {
+    "english": [
+      "caterpillar", "caterpillars", "hairy caterpillar",
+      "semilooper", "looper", "lepidopteran", "larva", "larvae"
+    ],
+    "scientific": [
+      "spodoptera litura"
+    ],
+    "hindi_devanagari": [
+      "इल्ली", "सुंडी", "बालदार सुंडी", "रोमिल सुंडी", "लट"
+    ],
+    "hindi_roman": [
+      "illi", "sundi", "baldaar sundi", "romil sundi", "lat"
+    ],
+    "punjabi_gurmukhi": [
+      "ਸੁੰਡੀ", "ਵਾਲਾਂ ਵਾਲੀ ਸੁੰਡੀ"
+    ],
+    "punjabi_roman": [
+      "sundi punjabi", "valan wali sundi punjabi"
+    ]
+  },
+
+  "tobacco caterpillar": {
+    "english": [
+      "tobacco caterpillar", "cluster caterpillar"
+    ],
+    "scientific": [
+      "spodoptera litura"
+    ],
+    "hindi_devanagari": [
+      "तम्बाकू सुंडी", "तम्बाकू इल्ली"
+    ],
+    "hindi_roman": [
+      "tambaku sundi", "tambaku illi"
+    ],
+    "punjabi_gurmukhi": [
+      "ਤੰਬਾਕੂ ਸੁੰਡੀ"
+    ],
+    "punjabi_roman": [
+      "tambaku sundi punjabi"
+    ]
+  },
+
+  "red hairy caterpillar": {
+    "english": ["red hairy caterpillar", "hairy caterpillar"],
+    "scientific": ["amsacta albistriga", "amsacta moorei"],
+    "hindi_devanagari": ["लाल बालदार सुंडी", "रोमिल सुंडी"],
+    "hindi_roman": ["lal baldaar sundi", "romil sundi"],
+    "punjabi_gurmukhi": ["ਲਾਲ ਵਾਲਾਂ ਵਾਲੀ ਸੁੰਡੀ"],
+    "punjabi_roman": ["lal valan wali sundi punjabi"]
+  },
+
+  "bollworm": {
+    "english": ["bollworm", "american bollworm", "cotton bollworm"],
+    "scientific": ["helicoverpa armigera"],
+    "hindi_devanagari": ["बोलवर्म", "कपास इल्ली"],
+    "hindi_roman": ["bolworm", "kapas illi"],
+    "punjabi_gurmukhi": ["ਬੋਲਵਰਮ"],
+    "punjabi_roman": ["bolwarm punjabi"]
+  },
+
+  "pink bollworm": {
+    "english": ["pink bollworm"],
+    "scientific": ["pectinophora gossypiella"],
+    "hindi_devanagari": ["गुलाबी सुंडी", "गुलाबी बोलवर्म"],
+    "hindi_roman": ["gulabi sundi", "gulabi bolworm"],
+    "punjabi_gurmukhi": ["ਗੁਲਾਬੀ ਸੁੰਡੀ"],
+    "punjabi_roman": ["gulabi sundi punjabi"]
+  },
+
+  "spotted bollworm": {
+    "english": ["spotted bollworm", "spiny bollworm"],
+    "scientific": ["earias insulana", "earias vittella"],
+    "hindi_devanagari": ["चित्तीदार सुंडी", "कांटेदार सुंडी"],
+    "hindi_roman": ["chitteedar sundi", "kantedaar sundi"],
+    "punjabi_gurmukhi": ["ਚਿੱਤਰੀਦਾਰ ਸੁੰਡੀ"],
+    "punjabi_roman": ["chittrdar sundi punjabi"]
+  },
+
+  "pod borer": {
+    "english": ["pod borer", "podborer", "gram pod borer", "tur pod borer"],
+    "scientific": ["helicoverpa armigera", "maruca vitrata"],
+    "hindi_devanagari": ["फली छेदक", "फली बेधक", "चने की इल्ली"],
+    "hindi_roman": ["phali chedak", "phali bedhak", "chane ki illi"],
+    "punjabi_gurmukhi": ["ਫਲੀ ਵੇਧਕ"],
+    "punjabi_roman": ["phali vedhak punjabi"]
+  },
+
+  "leaf miner": {
+    "english": ["leaf miner", "leafminer", "leaf-miner", "citrus leaf miner"],
+    "scientific": ["liriomyza trifolii", "liriomyza sativae", "phyllocnistis citrella"],
+    "hindi_devanagari": ["पत्ती खनक", "पर्णखनक"],
+    "hindi_roman": ["patti khanak", "parnkhanak"],
+    "punjabi_gurmukhi": ["ਪੱਤੀ ਖਣਕ"],
+    "punjabi_roman": ["patti khanak punjabi"]
+  },
+
+  "leaf roller": {
+    "english": ["leaf roller", "leafroller", "leaf folder", "rice leaf roller"],
+    "scientific": ["cnaphalocrocis medinalis", "marasmia patnalis"],
+    "hindi_devanagari": ["पत्ती लपेटक", "पत्ती मोड़क"],
+    "hindi_roman": ["patti lapetk", "patti modhak"],
+    "punjabi_gurmukhi": ["ਪੱਤੀ ਲਪੇਟਕ"],
+    "punjabi_roman": ["patti lapetk punjabi"]
+  },
+
+  "cutworm": {
+    "english": ["cutworm", "cutworms", "black cutworm", "variegated cutworm"],
+    "scientific": ["agrotis ipsilon", "agrotis segetum"],
+    "hindi_devanagari": ["कटुआ", "कटुआ कीड़ा"],
+    "hindi_roman": ["katua", "katua keeda"],
+    "punjabi_gurmukhi": ["ਕੱਟੂਆ"],
+    "punjabi_roman": ["katua punjabi"]
+  },
+
+  "shoot fly": {
+    "english": ["shoot fly", "shootfly", "maize shoot fly", "sorghum shoot fly"],
+    "scientific": ["atherigona soccata", "atherigona naqvii"],
+    "hindi_devanagari": ["प्ररोह मक्खी", "शूट मक्खी"],
+    "hindi_roman": ["praroh makhi", "shoot makhi"],
+    "punjabi_gurmukhi": ["ਸ਼ੂਟ ਮੱਖੀ"],
+    "punjabi_roman": ["shoot makhi punjabi"]
+  },
+
+  "fruit fly": {
+    "english": ["fruit fly", "fruitfly", "melon fruit fly", "mango fruit fly"],
+    "scientific": ["bactrocera cucurbitae", "bactrocera dorsalis", "bactrocera correcta"],
+    "hindi_devanagari": ["फल मक्खी", "तरबूज मक्खी", "आम मक्खी"],
+    "hindi_roman": ["phal makhi", "tarbuz makhi", "aam makhi"],
+    "punjabi_gurmukhi": ["ਫਲ ਮੱਖੀ"],
+    "punjabi_roman": ["phal makhi punjabi"]
+  },
+
+  "pod fly": {
+    "english": ["pod fly", "tur pod fly"],
+    "scientific": ["melanagromyza obtusa"],
+    "hindi_devanagari": ["फली मक्खी"],
+    "hindi_roman": ["phali makhi"],
+    "punjabi_gurmukhi": ["ਫਲੀ ਮੱਖੀ"],
+    "punjabi_roman": ["phali makhi punjabi"]
+  },
+
+  "stem fly": {
+    "english": ["stem fly", "bean stem fly"],
+    "scientific": ["melanagromyza sojae"],
+    "hindi_devanagari": ["तना मक्खी"],
+    "hindi_roman": ["tana makhi"],
+    "punjabi_gurmukhi": ["ਤਣਾ ਮੱਖੀ"],
+    "punjabi_roman": ["tana makhi punjabi"]
+  },
+
+  "termite": {
+    "english": ["termite", "termites", "white ant", "subterranean termite"],
+    "scientific": ["odontotermes obesus", "microtermes obesi"],
+    "hindi_devanagari": ["दीमक", "सफेद चींटी"],
+    "hindi_roman": ["deemak", "dimak", "safed cheenti"],
+    "punjabi_gurmukhi": ["ਦੀਮਕ", "ਚਿੱਟੀ ਕੀੜੀ"],
+    "punjabi_roman": ["deemak punjabi", "chitti keeri punjabi"]
+  },
+
+  "weevil": {
+    "english": ["weevil", "weevils", "rice weevil", "maize weevil", "grain weevil"],
+    "scientific": ["sitophilus oryzae", "sitophilus zeamais", "callosobruchus maculatus"],
+    "hindi_devanagari": ["घुन", "अनाज का घुन", "चावल घुन"],
+    "hindi_roman": ["ghun", "anaj ka ghun", "chawal ghun"],
+    "punjabi_gurmukhi": ["ਘੁਣ", "ਅਨਾਜ ਦਾ ਘੁਣ"],
+    "punjabi_roman": ["ghun punjabi", "anaj da ghun punjabi"]
+  },
+
+  "banana weevil": {
+    "english": ["banana weevil", "banana corm weevil"],
+    "scientific": ["cosmopolites sordidus"],
+    "hindi_devanagari": ["केला घुन"],
+    "hindi_roman": ["kela ghun"],
+    "punjabi_gurmukhi": ["ਕੇਲੇ ਦਾ ਘੁਣ"],
+    "punjabi_roman": ["kele da ghun punjabi"]
+  },
+
+  "gall midge": {
+    "english": ["gall midge", "rice gall midge"],
+    "scientific": ["orseolia oryzae"],
+    "hindi_devanagari": ["पित्त मच्छर", "गाल मिज"],
+    "hindi_roman": ["pitt macchar", "gall mij"],
+    "punjabi_gurmukhi": ["ਗਾਲ ਮਿੱਜ"],
+    "punjabi_roman": ["gall mij punjabi"]
+  },
+
+  "white grub": {
+    "english": ["white grub", "white grubs", "grub", "grubs"],
+    "scientific": ["holotrichia consanguinea", "anomala dimidiata"],
+    "hindi_devanagari": ["सफेद गिडार", "सफेद लट", "लट"],
+    "hindi_roman": ["safed gidar", "safed lat", "lat"],
+    "punjabi_gurmukhi": ["ਸਫੇਦ ਲੱਟ"],
+    "punjabi_roman": ["safed latt punjabi"]
+  },
+
+  "grasshopper": {
+    "english": ["grasshopper", "grasshoppers", "locust", "locusts", "desert locust", "migratory locust"],
+    "scientific": ["schistocerca gregaria", "locusta migratoria"],
+    "hindi_devanagari": ["टिड्डा", "टिड्डी", "रेगिस्तानी टिड्डी"],
+    "hindi_roman": ["tidda", "tiddi", "registani tiddi"],
+    "punjabi_gurmukhi": ["ਟਿੱਡੀ", "ਟਿੱਡਾ"],
+    "punjabi_roman": ["tiddi punjabi", "tidda punjabi"]
+  },
+
+  "diamond back moth": {
+    "english": ["diamond back moth", "dbm", "cabbage moth"],
+    "scientific": ["plutella xylostella"],
+    "hindi_devanagari": ["हीरा पीठ पतंगा", "गोभी का पतंगा"],
+    "hindi_roman": ["hira pith patanga", "gobhi ka patanga"],
+    "punjabi_gurmukhi": ["ਹੀਰਾ ਪਿੱਠ ਕੀੜਾ"],
+    "punjabi_roman": ["heera pith keera punjabi"]
+  },
+
+  "flea beetle": {
+    "english": ["flea beetle", "flea beetles"],
+    "scientific": ["phyllotreta cruciferae", "chaetocnema basalis"],
+    "hindi_devanagari": ["पिस्सू भृंग"],
+    "hindi_roman": ["pissu bhring"],
+    "punjabi_gurmukhi": ["ਪਿੱਸੂ ਭ੍ਰਿੰਗ"],
+    "punjabi_roman": ["pissu bhring punjabi"]
+  },
+
+  "bark beetle": {
+    "english": ["bark beetle", "bark beetles", "shot hole borer"],
+    "scientific": ["scolytus scolytus", "xylosandrus germanus"],
+    "hindi_devanagari": ["छाल भृंग", "छाल बेधक"],
+    "hindi_roman": ["chhal bhring", "chhal bedhak"],
+    "punjabi_gurmukhi": ["ਛਾਲ ਭ੍ਰਿੰਗ"],
+    "punjabi_roman": ["chhaal bhring punjabi"]
+  },
+
+  "rice hispa": {
+    "english": ["rice hispa", "hispa"],
+    "scientific": ["dicladispa armigera"],
+    "hindi_devanagari": ["चावल हिस्पा", "धान हिस्पा"],
+    "hindi_roman": ["chawal hispa", "dhan hispa"],
+    "punjabi_gurmukhi": ["ਚਾਵਲ ਹਿਸਪਾ"],
+    "punjabi_roman": ["chawal hispa punjabi"]
+  },
+
+  "nematode": {
+    "english": ["nematode", "nematodes", "root knot nematode", "cyst nematode", "lesion nematode", "reniform nematode"],
+    "scientific": ["meloidogyne incognita", "heterodera glycines", "pratylenchus penetrans", "rotylenchulus reniformis"],
+    "hindi_devanagari": ["सूत्रकृमि", "निमेटोड", "जड़ गांठ"],
+    "hindi_roman": ["sutrakrami", "nematode hindi", "jad ganth"],
+    "punjabi_gurmukhi": ["ਸੂਤਰਕ੍ਰਿਮੀ"],
+    "punjabi_roman": ["sutarkrami punjabi"]
+  },
+
+  "blast": {
+    "english": ["blast", "rice blast", "leaf blast", "neck blast", "node blast", "panicle blast", "collar blast"],
+    "scientific": ["magnaporthe oryzae", "pyricularia oryzae", "pyricularia grisea"],
+    "hindi_devanagari": ["झुलसा", "पत्ती झुलसा", "गर्दन झुलसा", "ब्लास्ट"],
+    "hindi_roman": ["jhulsa", "patti jhulsa", "gardan jhulsa"],
+    "punjabi_gurmukhi": ["ਝੁਲਸਾ"],
+    "punjabi_roman": ["jhulsa punjabi blast"]
+  },
+
+  "rust": {
+    "english": ["rust", "leaf rust", "stem rust", "stripe rust", "yellow rust", "brown rust", "wheat rust", "soybean rust"],
+    "scientific": ["puccinia triticina", "puccinia graminis", "puccinia striiformis", "phakopsora pachyrhizi"],
+    "hindi_devanagari": ["रतुआ", "गेरुई", "पीला रतुआ", "भूरा रतुआ", "तना रतुआ"],
+    "hindi_roman": ["ratua", "gerui", "pila ratua", "bhura ratua", "tana ratua"],
+    "punjabi_gurmukhi": ["ਰਤੁਆ", "ਗੇਰੂਈ"],
+    "punjabi_roman": ["ratua punjabi", "gerui punjabi"]
+  },
+
+  "blight": {
+    "english": ["blight", "leaf blight", "early blight", "late blight", "alternaria blight", "fire blight"],
+    "scientific": ["phytophthora infestans", "alternaria solani", "erwinia amylovora"],
+    "hindi_devanagari": ["झुलसा", "पत्ती झुलसा", "अगेती झुलसा", "पछेती झुलसा"],
+    "hindi_roman": ["jhulsa", "patti jhulsa", "ageti jhulsa", "pachheti jhulsa"],
+    "punjabi_gurmukhi": ["ਝੁਲਸਾ", "ਪੱਤੀ ਝੁਲਸਾ"],
+    "punjabi_roman": ["jhulsa punjabi blight"]
+  },
+
+  "powdery mildew": {
+    "english": ["powdery mildew", "white mold"],
+    "scientific": ["erysiphe graminis", "blumeria graminis", "podosphaera xanthii"],
+    "hindi_devanagari": ["चूर्णिल आसिता", "सफेद चूर्ण", "भस्म रोग", "सफेद फफूंदी"],
+    "hindi_roman": ["churnil asita", "safed churn", "bhasm rog", "safed choorni"],
+    "punjabi_gurmukhi": ["ਚੂਰਨੀ ਫ਼ਫ਼ੂੰਦੀ", "ਚਿੱਟੀ ਫ਼ਫ਼ੂੰਦੀ"],
+    "punjabi_roman": ["churni fafundi", "chitti fafundi punjabi"]
+  },
+
+  "downy mildew": {
+    "english": [
+      "downy mildew"
+    ],
+    "scientific": [
+      "plasmopara viticola", "sclerospora graminicola", "peronosclerospora sorghi"
+    ],
+    "hindi_devanagari": [
+      "मृदुरोमिल आसिता", "नीली फफूंद"
+    ],
+    "hindi_roman": [
+      "mrduvromil asita", "nili fafund"
+    ],
+    "punjabi_gurmukhi": [
+      "ਨੀਲੀ ਫ਼ਫ਼ੂੰਦੀ"
+    ],
+    "punjabi_roman": [
+      "neeli fafundi punjabi"
+    ]
+  },
+
+  "wilt": {
+    "english": [
+      "wilt", "fusarium wilt", "verticillium wilt", "bacterial wilt"
+    ],
+    "scientific": [
+      "fusarium oxysporum", "verticillium dahliae", "ralstonia solanacearum"
+    ],
+    "hindi_devanagari": [
+      "मुरझाना", "उकठा", "म्लानि"
+    ],
+    "hindi_roman": [
+      "murjhana", "uktha", "mlani"
+    ],
+    "punjabi_gurmukhi": [
+      "ਮੁਰਝਾਉਣਾ", "ਉਕਠਾ"
+    ],
+    "punjabi_roman": [
+      "murjhana punjabi", "uktha punjabi"
+    ]
+  },
+
+  "root rot": {
+    "english": [
+      "root rot", "crown rot", "stem rot", "basal rot"
+    ],
+    "scientific": [
+      "rhizoctonia solani", "pythium aphanidermatum", "fusarium solani"
+    ],
+    "hindi_devanagari": [
+      "जड़ गलन", "जड़ सड़न", "तना गलन"
+    ],
+    "hindi_roman": [
+      "jad galan", "jad sadan", "tana galan"
+    ],
+    "punjabi_gurmukhi": [
+      "ਜੜ੍ਹ ਗਲਣ"
+    ],
+    "punjabi_roman": [
+      "jarh galan punjabi"
+    ]
+  },
+
+  "smut": {
+    "english": [
+      "smut", "loose smut", "covered smut", "common smut", "head smut"
+    ],
+    "scientific": [
+      "ustilago maydis", "ustilago tritici", "tilletia indica"
+    ],
+    "hindi_devanagari": [
+      "कंड", "अनावृत कंड", "कण्डुआ"
+    ],
+    "hindi_roman": [
+      "kand", "anavrit kand", "kandua"
+    ],
+    "punjabi_gurmukhi": [
+      "ਕੰਡ"
+    ],
+    "punjabi_roman": [
+      "kand punjabi"
+    ]
+  },
+  "anthracnose": {
+    "english": [
+      "anthracnose", "bitter rot"
+    ],
+    "scientific": [
+      "colletotrichum gloeosporioides", "colletotrichum capsici"
+    ],
+    "hindi_devanagari": [
+      "एन्थ्रेक्नोज", "श्याम वर्ण"
+    ],
+    "hindi_roman": [
+      "anthracnose hindi", "shyam varn"
+    ],
+    "punjabi_gurmukhi": [
+      "ਐਂਥ੍ਰੈਕਨੋਜ਼"
+    ],
+    "punjabi_roman": [
+      "anthracnose punjabi"
+    ]
+  },
+
+  "leaf spot": {
+    "english": [
+      "leaf spot", "brown spot", "cercospora leaf spot",
+      "septoria leaf spot", "helminthosporium leaf spot"
+    ],
+    "scientific": [
+      "cercospora arachidicola", "helminthosporium oryzae"
+    ],
+    "hindi_devanagari": [
+      "पत्ती धब्बा", "भूरा धब्बा"
+    ],
+    "hindi_roman": [
+      "patti dabba", "bhura dabba"
+    ],
+    "punjabi_gurmukhi": [
+      "ਪੱਤੀ ਦਾਗ"
+    ],
+    "punjabi_roman": [
+      "patti daag punjabi"
+    ]
+  },
+
+  "damping off": {
+    "english": [
+      "damping off", "damping-off", "seedling rot", "collar rot"
+    ],
+    "scientific": [
+      "pythium debaryanum", "rhizoctonia solani", "fusarium oxysporum"
+    ],
+    "hindi_devanagari": [
+      "आर्द्र विगलन", "अंकुर गलन"
+    ],
+    "hindi_roman": [
+      "aard wigalan", "ankur galan"
+    ],
+    "punjabi_gurmukhi": [
+      "ਨਰਸਰੀ ਗਲਣ"
+    ],
+    "punjabi_roman": [
+      "nursery galan punjabi"
+    ]
+  },
+
+  "sheath blight": {
+    "english": [
+      "sheath blight", "sheath rot"
+    ],
+    "scientific": [
+      "rhizoctonia solani"
+    ],
+    "hindi_devanagari": [
+      "पर्ण आवरण झुलसा", "शीथ ब्लाइट"
+    ],
+    "hindi_roman": [
+      "parn avaran jhulsa"
+    ],
+    "punjabi_gurmukhi": [
+      "ਸ਼ੀਥ ਝੁਲਸਾ"
+    ],
+    "punjabi_roman": [
+      "sheeth jhulsa punjabi"
+    ]
+  },
+
+  "bacterial leaf blight": {
+    "english": [
+      "bacterial leaf blight", "blb", "bacterial blight"
+    ],
+    "scientific": [
+      "xanthomonas oryzae pv oryzae"
+    ],
+    "hindi_devanagari": [
+      "जीवाणु पत्ती झुलसा"
+    ],
+    "hindi_roman": [
+      "jivanu patti jhulsa"
+    ],
+    "punjabi_gurmukhi": [
+      "ਬੈਕਟੀਰੀਅਲ ਝੁਲਸਾ"
+    ],
+    "punjabi_roman": [
+      "bacterial jhulsa punjabi"
+    ]
+  },
+
+  "tikka disease": {
+    "english": [
+      "tikka disease", "early leaf spot", "late leaf spot", "groundnut leaf spot"
+    ],
+    "scientific": [
+      "cercospora arachidicola", "phaeoisariopsis personata"
+    ],
+    "hindi_devanagari": [
+      "टिक्का रोग", "मूंगफली पत्ती धब्बा"
+    ],
+    "hindi_roman": [
+      "tikka rog", "mungphali patti dabba"
+    ],
+    "punjabi_gurmukhi": [
+      "ਟਿੱਕਾ ਰੋਗ"
+    ],
+    "punjabi_roman": [
+      "tikka rog punjabi"
+    ]
+  },
+
+  "charcoal rot": {
+    "english": [
+      "charcoal rot", "dry rot"
+    ],
+    "scientific": [
+      "macrophomina phaseolina"
+    ],
+    "hindi_devanagari": [
+      "कोयला सड़न", "चारकोल विगलन"
+    ],
+    "hindi_roman": [
+      "koyala sadan", "charcoal wigalan"
+    ],
+    "punjabi_gurmukhi": [
+      "ਕੋਲਾ ਗਲਣ"
+    ],
+    "punjabi_roman": [
+      "kola galan punjabi"
+    ]
+  },
+  "mosaic": {
+    "english": [
+      "mosaic", "mosaic virus", "mosaic disease"
+    ],
+    "scientific": [
+      "tobacco mosaic virus", "cucumber mosaic virus", "tmv", "cmv"
+    ],
+    "hindi_devanagari": [
+      "मोज़ेक", "मोज़ेक रोग", "पच्चीकारी रोग"
+    ],
+    "hindi_roman": [
+      "mosaic hindi", "mosaic rog"
+    ],
+    "punjabi_gurmukhi": [
+      "ਮੋਜ਼ੇਕ"
+    ],
+    "punjabi_roman": [
+      "mozek punjabi"
+    ]
+  },
+
+  "yellow mosaic": {
+    "english": [
+      "yellow mosaic", "yellow mosaic virus", "ymv",
+      "soybean yellow mosaic", "mungbean yellow mosaic"
+    ],
+    "scientific": [
+      "mungbean yellow mosaic virus", "mymv"
+    ],
+    "hindi_devanagari": [
+      "पीला मोज़ेक", "पीलापन", "पीला रोग"
+    ],
+    "hindi_roman": [
+      "pila mosaic", "pilapan", "pila rog"
+    ],
+    "punjabi_gurmukhi": [
+      "ਪੀਲਾ ਮੋਜ਼ੇਕ"
+    ],
+    "punjabi_roman": [
+      "peela mozek punjabi"
+    ]
+  },
+
+  "tungro": {
+    "english": [
+      "tungro", "rice tungro", "rice tungro virus", "rtv"
+    ],
+    "scientific": [
+      "rice tungro bacilliform virus", "rtbv"
+    ],
+    "hindi_devanagari": [
+      "टुंग्रो", "धान टुंग्रो"
+    ],
+    "hindi_roman": [
+      "tungro hindi", "dhan tungro"
+    ],
+    "punjabi_gurmukhi": [
+      "ਟੁੰਗਰੋ"
+    ],
+    "punjabi_roman": [
+      "tungro punjabi"
+    ]
+  },
+
+  "sucking pest": {
+    "english": [
+      "sucking pest", "sucking insect", "sap sucker", "sap sucking", "hemiptera"
+    ],
+    "scientific": [],
+    "hindi_devanagari": [
+      "रस चूसक", "रस चूसक कीट"
+    ],
+    "hindi_roman": [
+      "ras chusak", "ras chusak keet"
+    ],
+    "punjabi_gurmukhi": [
+      "ਰਸ ਚੂਸਣ ਵਾਲਾ ਕੀੜਾ"
+    ],
+    "punjabi_roman": [
+      "ras chusna vala keera punjabi"
+    ]
+  },
+
+  "leaf curl": {
+    "english": [
+      "leaf curl", "cotton leaf curl", "chilli leaf curl"
+    ],
+    "scientific": [
+      "cotton leaf curl virus", "clcv"
+    ],
+    "hindi_devanagari": [
+      "पत्ती मोड़ रोग", "पत्ती कर्ल"
+    ],
+    "hindi_roman": [
+      "patti mod rog", "patti curl"
+    ],
+    "punjabi_gurmukhi": [
+      "ਪੱਤੀ ਮੋੜ ਰੋਗ"
+    ],
+    "punjabi_roman": [
+      "patti mod rog punjabi"
+    ]
+  },
+  "thrips of onion": {
+    "english": [
+      "onion thrips"
+    ],
+    "scientific": [
+      "thrips tabaci"
+    ],
+    "hindi_devanagari": [
+      "प्याज थ्रिप्स"
+    ],
+    "hindi_roman": [
+      "pyaj thrips"
+    ],
+    "punjabi_gurmukhi": [
+      "ਪਿਆਜ਼ ਥ੍ਰਿਪਸ"
+    ],
+    "punjabi_roman": []
+  },
+
+  "tobacco hornworm": {
+    "english": [
+      "hornworm", "tobacco hornworm"
+    ],
+    "scientific": [
+      "manduca sexta"
+    ],
+    "hindi_devanagari": [
+      "सींग वाली सुंडी"
+    ],
+    "hindi_roman": [
+      "sing wali sundi"
+    ],
+    "punjabi_gurmukhi": [],
+    "punjabi_roman": []
+  },
+
+  "bud moth": {
+    "english": [
+      "bud moth", "shoot moth"
+    ],
+    "scientific": [
+      "chlumetia transversa"
+    ],
+    "hindi_devanagari": [
+      "कली मोथ"
+    ],
+    "hindi_roman": [
+      "kali moth"
+    ],
+    "punjabi_gurmukhi": [],
+    "punjabi_roman": []
+  }
+
+}

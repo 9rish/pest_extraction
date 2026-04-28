@@ -1,0 +1,64 @@
+raw_name,language,evidence,confidence,logged_at
+fall armyworm,english,fall armyworm,0.9,2026-04-17T14:59:23.345486
+root borer,hinglish,root insect,0.7,2026-04-17T14:59:23.973435
+white grub,hindi,क्लोरोपाइरीफास,0.65,2026-04-17T14:59:23.973442
+nilgai,hindi,नीलगाय,0.9,2026-04-17T14:59:28.637990
+fungal disease,hindi,फफूंद जनित रोग,0.9,2026-04-17T14:59:29.793632
+yellowing disease,hindi,पीलापन,0.8,2026-04-17T14:59:29.793638
+sucking pests,english,sucking pests,0.8,2026-04-17T14:59:30.639792
+Fungal disease,hindi,फफूंद जनित रोग,0.9,2026-04-17T14:59:38.084250
+Fungal disease,hindi,फफूंद जनित रोगों,0.9,2026-04-17T14:59:44.816572
+fall armyworm,hinglish,फाल आर्मी वर्म (सैनिक कीट),0.9,2026-04-17T14:59:52.597871
+Fall armyworm,english,Fall army warm,0.9,2026-04-17T15:00:52.936691
+Fall armyworm,hindi,फाल आर्मी वार्म,0.9,2026-04-17T15:00:52.936697
+narrow leaf weeds,hindi,घास और चौड़ी पत्ती के खरपतवार,0.8,2026-04-17T15:01:24.598417
+broad leaf weeds,hindi,घास और चौड़ी पत्ती के खरपतवार,0.8,2026-04-17T15:01:24.598423
+Fungal disease,hindi,फफूंद जनित रोगों,0.9,2026-04-17T15:01:29.823069
+nutrient-deficiency causing pests,hinglish,yellowing leaves,0.7,2026-04-17T15:01:37.262272
+deficiency or disease causing yellowing,english,yellowish leafs,0.7,2026-04-17T15:02:00.880818
+fungal disease,hindi,फफूंद जनित रोगों,0.8,2026-04-17T15:02:11.564262
+defoliator,hindi,कीटनाशक का प्रयोग,0.6,2026-04-17T15:02:41.091301
+girdle beetle,english,girdle beetle,0.9,2026-04-17T15:02:46.644612
+sucking pests,hinglish,イमीडाक्लोप्रिड,0.7,2026-04-17T15:02:46.644629
+sucking pests,english,imidacloprid,0.7,2026-04-17T15:02:52.301933
+Jassids,english,Jassids,0.9,2026-04-17T15:02:57.164153
+Aphids,english,Aphids,0.9,2026-04-17T15:02:57.164158
+Jassids,hindi,जैसिड,0.9,2026-04-17T15:02:57.164160
+Aphids,hindi,एफिड,0.9,2026-04-17T15:02:57.164161
+Fungal disease,hindi,फफूंद जनित बीमारी,0.9,2026-04-17T15:03:04.253263
+Stem rot,hindi,तना गलन,0.9,2026-04-17T15:03:04.253280
+parthenium weed,english,parthenium weed,0.9,2026-04-17T15:03:19.440687
+fungal disease,hindi,फफूंद जनित रोगों,0.8,2026-04-17T15:03:25.901378
+sucking pests,hindi,रस चूसक कीटो,0.85,2026-04-17T15:03:51.682394
+lepidopteran insect,english,lapidopteran insect,0.9,2026-04-17T15:03:51.682400
+Lepidopteran,english,Lepidopteran insect,0.9,2026-04-17T15:04:02.295601
+sucking pests,hindi,रसचूसने वाले कीट,0.9,2026-04-17T15:04:02.295606
+Sucking pest,hindi,रस चूसक कीट,0.8,2026-04-17T15:04:08.286896
+broad leaf weeds,hindi,चौड़ी पत्ती वाले खरपतवार,0.8,2026-04-17T15:04:23.073532
+narrow leaf weeds,english,नarrow leaf weeds,0.8,2026-04-17T15:04:23.073537
+grassy weeds,hindi,घास के खरपतवार,0.8,2026-04-17T15:04:23.073539
+fungal disease,hindi,फफूंद जनित रोगों,0.8,2026-04-17T15:04:27.767644
+sucking pest,english,sucking pest,0.7,2026-04-17T15:04:44.672141
+thrip,hinglish,imidacloprid,0.65,2026-04-17T15:04:44.672152
+fungal disease,hindi,फफूंद जनित रोगों,0.8,2026-04-17T15:04:55.484629
+fungal disease,english,fruit fall problem,0.7,2026-04-17T15:04:55.484634
+narrow-leaved weeds,hindi,संकरी पत्ती वाले खरपतवार,0.8,2026-04-17T15:05:00.110703
+Fungal disease,english,Fungal effect,0.8,2026-04-17T15:05:04.903399
+sucking pest,english,sucking pest,0.8,2026-04-17T15:05:11.267027
+sucking pest,hindi,रस चूसक कीट,0.8,2026-04-17T15:05:11.267032
+None,english,flower and fruit drop,0.6,2026-04-17T15:05:22.273938
+None,hindi,फल या फूल झड़न,0.6,2026-04-17T15:05:22.273943
+general pests,hindi,कीटनाशक दवाओ का छिड़काव करे,0.6,2026-04-17T15:05:30.703235
+sucking pests,hinglish,क्लोरपयरिफोस 20 % ई सी,0.7,2026-04-17T15:05:34.596353
+narrow leaf weeds,hindi,संकरी पत्ती वाले खरपतवार,0.8,2026-04-17T15:05:39.282885
+broadleaf weeds,hindi,चौड़ी पत्ती वाले खरपतवार,0.8,2026-04-17T15:05:39.282894
+fungal disease,hindi,फफूंद जनित रोगों,0.8,2026-04-17T15:05:51.870256
+fungal disease,hindi,फफूंदजनित रोग,0.9,2026-04-17T15:06:02.950240
+fall armyworm,hindi,कीटनाशक का छिड़काव करे,0.6,2026-04-17T15:06:09.617611
+root borer,english,root related pests,0.7,2026-04-17T15:06:20.651350
+white grubs,english,root related pests,0.7,2026-04-17T15:06:20.651357
+rat,hindi,चूहो,0.9,2026-04-17T15:06:25.096103
+rodents,hindi,चूहों,0.9,2026-04-17T15:06:36.013640
+Fungal disease,hindi,फफूंद जनित रोगों,0.9,2026-04-17T15:06:40.741300
+Sucking pest,english,sucking pest,0.8,2026-04-17T15:06:46.275461
+Sucking pest,hindi,रस चूसक कीट,0.8,2026-04-17T15:06:46.275467

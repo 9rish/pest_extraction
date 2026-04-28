@@ -1,0 +1,6 @@
+openpyxl
+rapidfuzz
+pandas
+pydantic
+langchain_google_genai
+pyarrow

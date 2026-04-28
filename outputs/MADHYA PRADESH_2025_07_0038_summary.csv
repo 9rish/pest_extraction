@@ -1,0 +1,11 @@
+pest,count,pct_of_rows,crops_affected,districts_affected
+whitefly,9,2.0,"Maize (Makka), Others, 265, Soybean (bhat), Brinjal","SAGAR, ASHOKNAGAR, HARDA, BARWANI"
+caterpillar,8,1.78,"Maize (Makka), Soybean (bhat), Bail","SAGAR, ASHOKNAGAR, HARDA, SINGRAULI"
+aphid,4,0.89,"Others, 265, Soybean (bhat), Sponge Gourd","ASHOKNAGAR, HARDA, BARWANI"
+thrips,3,0.67,"265, Soybean (bhat)","ASHOKNAGAR, HARDA"
+armyworm,2,0.44,Maize (Makka),SAGAR
+stem borer,2,0.44,Maize (Makka),ASHOKNAGAR
+jassid,2,0.44,"265, Soybean (bhat)",ASHOKNAGAR
+root rot,1,0.22,,ASHOKNAGAR
+powdery mildew,1,0.22,Mango,SINGRAULI
+pod borer,1,0.22,Soybean (bhat),HARDA

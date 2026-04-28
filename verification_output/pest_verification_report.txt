@@ -1,0 +1,1265 @@
+PEST DICTIONARY VERIFICATION REPORT
+Source: EPPO Global Database (data.eppo.int)
+============================================================
+
+──────────────────────────────────────────────────
+PEST: APHID
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (27):
+   aphid  (best:  (0%))
+   aphids  (best:  (0%))
+   aphis  (best:  (0%))
+   plant louse  (best:  (0%))
+   plant lice  (best:  (0%))
+   greenfly  (best:  (0%))
+   blackfly  (best:  (0%))
+   woolly aphid  (best:  (0%))
+   cabbage aphid  (best:  (0%))
+   mustard aphid  (best:  (0%))
+   wheat aphid  (best:  (0%))
+   soybean aphid  (best:  (0%))
+   cotton aphid  (best:  (0%))
+   aphis gossypii  (best:  (0%))
+   myzus persicae  (best:  (0%))
+   lipaphis erysimi  (best:  (0%))
+   rhopalosiphum maidis  (best:  (0%))
+   sitobion avenae  (best:  (0%))
+   mahu  (best:  (0%))
+   mahua  (best:  (0%))
+   chepa  (best:  (0%))
+   tela  (best:  (0%))
+   hara tela  (best:  (0%))
+   ras chusak  (best:  (0%))
+   mahu punjabi  (best:  (0%))
+   chepa punjabi  (best:  (0%))
+   tela punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: WHITEFLY
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (13):
+   whitefly  (best:  (0%))
+   white fly  (best:  (0%))
+   white-fly  (best:  (0%))
+   whiteflies  (best:  (0%))
+   tobacco whitefly  (best:  (0%))
+   silverleaf whitefly  (best:  (0%))
+   cotton whitefly  (best:  (0%))
+   bemisia tabaci  (best:  (0%))
+   trialeurodes vaporariorum  (best:  (0%))
+   safed makhi  (best:  (0%))
+   safed makkhi  (best:  (0%))
+   chitti makhi  (best:  (0%))
+   safed makhi punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: JASSID
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (13):
+   jassid  (best:  (0%))
+   jassids  (best:  (0%))
+   leafhopper  (best:  (0%))
+   leaf hopper  (best:  (0%))
+   green leafhopper  (best:  (0%))
+   cotton leafhopper  (best:  (0%))
+   empoasca flavescens  (best:  (0%))
+   amrasca biguttula  (best:  (0%))
+   hara tela  (best:  (0%))
+   hara macchar  (best:  (0%))
+   patti fudka  (best:  (0%))
+   hara tela punjabi  (best:  (0%))
+   patti fudka punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: THRIPS
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (13):
+   thrips  (best:  (0%))
+   thrip  (best:  (0%))
+   onion thrips  (best:  (0%))
+   chilli thrips  (best:  (0%))
+   western flower thrips  (best:  (0%))
+   flower thrips  (best:  (0%))
+   thrips tabaci  (best:  (0%))
+   scirtothrips dorsalis  (best:  (0%))
+   frankliniella occidentalis  (best:  (0%))
+   thrips hindi  (best:  (0%))
+   churnapad  (best:  (0%))
+   pyaj thrips  (best:  (0%))
+   thrips punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: MITE
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (20):
+   mite  (best:  (0%))
+   mites  (best:  (0%))
+   spider mite  (best:  (0%))
+   red spider mite  (best:  (0%))
+   red mite  (best:  (0%))
+   yellow mite  (best:  (0%))
+   broad mite  (best:  (0%))
+   russet mite  (best:  (0%))
+   two spotted mite  (best:  (0%))
+   tetranychus urticae  (best:  (0%))
+   panonychus ulmi  (best:  (0%))
+   polyphagotarsonemus latus  (best:  (0%))
+   mite hindi  (best:  (0%))
+   ghun  (best:  (0%))
+   lal makdi  (best:  (0%))
+   lal ghun  (best:  (0%))
+   pila ghun  (best:  (0%))
+   mait punjabi  (best:  (0%))
+   ghun punjabi  (best:  (0%))
+   lal makkdi punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: MEALY BUG
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (13):
+   mealy bug  (best:  (0%))
+   mealybug  (best:  (0%))
+   mealy bugs  (best:  (0%))
+   mealybugs  (best:  (0%))
+   cotton mealybug  (best:  (0%))
+   papaya mealybug  (best:  (0%))
+   phenacoccus solenopsis  (best:  (0%))
+   maconellicoccus hirsutus  (best:  (0%))
+   mili bag  (best:  (0%))
+   aate ka kida  (best:  (0%))
+   safed kida  (best:  (0%))
+   mealy bug punjabi  (best:  (0%))
+   meeli bag punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: SCALE INSECT
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (12):
+   scale insect  (best:  (0%))
+   scale insects  (best:  (0%))
+   soft scale  (best:  (0%))
+   armoured scale  (best:  (0%))
+   hard scale  (best:  (0%))
+   cottony cushion scale  (best:  (0%))
+   icerya purchasi  (best:  (0%))
+   coccus hesperidum  (best:  (0%))
+   saissetia oleae  (best:  (0%))
+   shalak keet  (best:  (0%))
+   chhilka keet  (best:  (0%))
+   shell keet punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: BROWN PLANT HOPPER
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (10):
+   brown plant hopper  (best:  (0%))
+   bph  (best:  (0%))
+   planthopper  (best:  (0%))
+   plant hopper  (best:  (0%))
+   whitebacked planthopper  (best:  (0%))
+   nilaparvata lugens  (best:  (0%))
+   sogatella furcifera  (best:  (0%))
+   bhura fudka  (best:  (0%))
+   dhan ka fudka  (best:  (0%))
+   bhura fudka punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: MANGO HOPPER
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (7):
+   mango hopper  (best:  (0%))
+   mango leaf hopper  (best:  (0%))
+   amritodus atkinsoni  (best:  (0%))
+   idioscopus niveosparsus  (best:  (0%))
+   aam ka bhunga  (best:  (0%))
+   aam tela  (best:  (0%))
+   amb da tela punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: CITRUS PSYLLA
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (7):
+   citrus psylla  (best:  (0%))
+   asian citrus psyllid  (best:  (0%))
+   psyllid  (best:  (0%))
+   diaphorina citri  (best:  (0%))
+   nimbu sila  (best:  (0%))
+   khatte ka sila  (best:  (0%))
+   nimbu da silla punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: STEM BORER
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (19):
+   stem borer  (best:  (0%))
+   stemborer  (best:  (0%))
+   stem-borer  (best:  (0%))
+   stalk borer  (best:  (0%))
+   maize stem borer  (best:  (0%))
+   rice stem borer  (best:  (0%))
+   sugarcane stem borer  (best:  (0%))
+   chilo partellus  (best:  (0%))
+   chilo suppressalis  (best:  (0%))
+   sesamia inferens  (best:  (0%))
+   busseola fusca  (best:  (0%))
+   diatraea saccharalis  (best:  (0%))
+   scirpophaga incertulas  (best:  (0%))
+   tana chedak  (best:  (0%))
+   tana borer  (best:  (0%))
+   tana bedhak  (best:  (0%))
+   tana chhidrak  (best:  (0%))
+   tana vedhak  (best:  (0%))
+   tane da keera  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: YELLOW STEM BORER
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (6):
+   yellow stem borer  (best:  (0%))
+   rice stem borer  (best:  (0%))
+   scirpophaga incertulas  (best:  (0%))
+   tryporyza incertulas  (best:  (0%))
+   pila tana chedak  (best:  (0%))
+   peela tana vedhak punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: SPOTTED STEM BORER
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (5):
+   spotted stem borer  (best:  (0%))
+   maize borer  (best:  (0%))
+   chilo partellus  (best:  (0%))
+   chitteedar tana chedak  (best:  (0%))
+   chittrdar tana vedhak punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: PINK STEM BORER
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (5):
+   pink stem borer  (best:  (0%))
+   pink borer  (best:  (0%))
+   sesamia inferens  (best:  (0%))
+   gulabi tana chedak  (best:  (0%))
+   gulabi tana vedhak punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: ARMYWORM
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (17):
+   armyworm  (best:  (0%))
+   army worm  (best:  (0%))
+   fall armyworm  (best:  (0%))
+   faw  (best:  (0%))
+   common armyworm  (best:  (0%))
+   beet armyworm  (best:  (0%))
+   oriental armyworm  (best:  (0%))
+   spodoptera frugiperda  (best:  (0%))
+   spodoptera exempta  (best:  (0%))
+   mythimna separata  (best:  (0%))
+   leucania separata  (best:  (0%))
+   illi  (best:  (0%))
+   sena keeda  (best:  (0%))
+   makka illi  (best:  (0%))
+   fauji illi  (best:  (0%))
+   sena keera punjabi  (best:  (0%))
+   fauji keera punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: CATERPILLAR
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (16):
+   caterpillar  (best:  (0%))
+   caterpillars  (best:  (0%))
+   hairy caterpillar  (best:  (0%))
+   semilooper  (best:  (0%))
+   looper  (best:  (0%))
+   lepidopteran  (best:  (0%))
+   larva  (best:  (0%))
+   larvae  (best:  (0%))
+   spodoptera litura  (best:  (0%))
+   illi  (best:  (0%))
+   sundi  (best:  (0%))
+   baldaar sundi  (best:  (0%))
+   romil sundi  (best:  (0%))
+   lat  (best:  (0%))
+   sundi punjabi  (best:  (0%))
+   valan wali sundi punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: TOBACCO CATERPILLAR
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (6):
+   tobacco caterpillar  (best:  (0%))
+   cluster caterpillar  (best:  (0%))
+   spodoptera litura  (best:  (0%))
+   tambaku sundi  (best:  (0%))
+   tambaku illi  (best:  (0%))
+   tambaku sundi punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: RED HAIRY CATERPILLAR
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (7):
+   red hairy caterpillar  (best:  (0%))
+   hairy caterpillar  (best:  (0%))
+   amsacta albistriga  (best:  (0%))
+   amsacta moorei  (best:  (0%))
+   lal baldaar sundi  (best:  (0%))
+   romil sundi  (best:  (0%))
+   lal valan wali sundi punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: BOLLWORM
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (7):
+   bollworm  (best:  (0%))
+   american bollworm  (best:  (0%))
+   cotton bollworm  (best:  (0%))
+   helicoverpa armigera  (best:  (0%))
+   bolworm  (best:  (0%))
+   kapas illi  (best:  (0%))
+   bolwarm punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: PINK BOLLWORM
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (5):
+   pink bollworm  (best:  (0%))
+   pectinophora gossypiella  (best:  (0%))
+   gulabi sundi  (best:  (0%))
+   gulabi bolworm  (best:  (0%))
+   gulabi sundi punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: SPOTTED BOLLWORM
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (7):
+   spotted bollworm  (best:  (0%))
+   spiny bollworm  (best:  (0%))
+   earias insulana  (best:  (0%))
+   earias vittella  (best:  (0%))
+   chitteedar sundi  (best:  (0%))
+   kantedaar sundi  (best:  (0%))
+   chittrdar sundi punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: POD BORER
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (10):
+   pod borer  (best:  (0%))
+   podborer  (best:  (0%))
+   gram pod borer  (best:  (0%))
+   tur pod borer  (best:  (0%))
+   helicoverpa armigera  (best:  (0%))
+   maruca vitrata  (best:  (0%))
+   phali chedak  (best:  (0%))
+   phali bedhak  (best:  (0%))
+   chane ki illi  (best:  (0%))
+   phali vedhak punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: LEAF MINER
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (10):
+   leaf miner  (best:  (0%))
+   leafminer  (best:  (0%))
+   leaf-miner  (best:  (0%))
+   citrus leaf miner  (best:  (0%))
+   liriomyza trifolii  (best:  (0%))
+   liriomyza sativae  (best:  (0%))
+   phyllocnistis citrella  (best:  (0%))
+   patti khanak  (best:  (0%))
+   parnkhanak  (best:  (0%))
+   patti khanak punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: LEAF ROLLER
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (9):
+   leaf roller  (best:  (0%))
+   leafroller  (best:  (0%))
+   leaf folder  (best:  (0%))
+   rice leaf roller  (best:  (0%))
+   cnaphalocrocis medinalis  (best:  (0%))
+   marasmia patnalis  (best:  (0%))
+   patti lapetk  (best:  (0%))
+   patti modhak  (best:  (0%))
+   patti lapetk punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: CUTWORM
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (9):
+   cutworm  (best:  (0%))
+   cutworms  (best:  (0%))
+   black cutworm  (best:  (0%))
+   variegated cutworm  (best:  (0%))
+   agrotis ipsilon  (best:  (0%))
+   agrotis segetum  (best:  (0%))
+   katua  (best:  (0%))
+   katua keeda  (best:  (0%))
+   katua punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: SHOOT FLY
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (9):
+   shoot fly  (best:  (0%))
+   shootfly  (best:  (0%))
+   maize shoot fly  (best:  (0%))
+   sorghum shoot fly  (best:  (0%))
+   atherigona soccata  (best:  (0%))
+   atherigona naqvii  (best:  (0%))
+   praroh makhi  (best:  (0%))
+   shoot makhi  (best:  (0%))
+   shoot makhi punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: FRUIT FLY
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (11):
+   fruit fly  (best:  (0%))
+   fruitfly  (best:  (0%))
+   melon fruit fly  (best:  (0%))
+   mango fruit fly  (best:  (0%))
+   bactrocera cucurbitae  (best:  (0%))
+   bactrocera dorsalis  (best:  (0%))
+   bactrocera correcta  (best:  (0%))
+   phal makhi  (best:  (0%))
+   tarbuz makhi  (best:  (0%))
+   aam makhi  (best:  (0%))
+   phal makhi punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: POD FLY
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (5):
+   pod fly  (best:  (0%))
+   tur pod fly  (best:  (0%))
+   melanagromyza obtusa  (best:  (0%))
+   phali makhi  (best:  (0%))
+   phali makhi punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: STEM FLY
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (5):
+   stem fly  (best:  (0%))
+   bean stem fly  (best:  (0%))
+   melanagromyza sojae  (best:  (0%))
+   tana makhi  (best:  (0%))
+   tana makhi punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: TERMITE
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (11):
+   termite  (best:  (0%))
+   termites  (best:  (0%))
+   white ant  (best:  (0%))
+   subterranean termite  (best:  (0%))
+   odontotermes obesus  (best:  (0%))
+   microtermes obesi  (best:  (0%))
+   deemak  (best:  (0%))
+   dimak  (best:  (0%))
+   safed cheenti  (best:  (0%))
+   deemak punjabi  (best:  (0%))
+   chitti keeri punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: WEEVIL
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (13):
+   weevil  (best:  (0%))
+   weevils  (best:  (0%))
+   rice weevil  (best:  (0%))
+   maize weevil  (best:  (0%))
+   grain weevil  (best:  (0%))
+   sitophilus oryzae  (best:  (0%))
+   sitophilus zeamais  (best:  (0%))
+   callosobruchus maculatus  (best:  (0%))
+   ghun  (best:  (0%))
+   anaj ka ghun  (best:  (0%))
+   chawal ghun  (best:  (0%))
+   ghun punjabi  (best:  (0%))
+   anaj da ghun punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: BANANA WEEVIL
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (5):
+   banana weevil  (best:  (0%))
+   banana corm weevil  (best:  (0%))
+   cosmopolites sordidus  (best:  (0%))
+   kela ghun  (best:  (0%))
+   kele da ghun punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: GALL MIDGE
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (6):
+   gall midge  (best:  (0%))
+   rice gall midge  (best:  (0%))
+   orseolia oryzae  (best:  (0%))
+   pitt macchar  (best:  (0%))
+   gall mij  (best:  (0%))
+   gall mij punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: WHITE GRUB
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (10):
+   white grub  (best:  (0%))
+   white grubs  (best:  (0%))
+   grub  (best:  (0%))
+   grubs  (best:  (0%))
+   holotrichia consanguinea  (best:  (0%))
+   anomala dimidiata  (best:  (0%))
+   safed gidar  (best:  (0%))
+   safed lat  (best:  (0%))
+   lat  (best:  (0%))
+   safed latt punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: GRASSHOPPER
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (13):
+   grasshopper  (best:  (0%))
+   grasshoppers  (best:  (0%))
+   locust  (best:  (0%))
+   locusts  (best:  (0%))
+   desert locust  (best:  (0%))
+   migratory locust  (best:  (0%))
+   schistocerca gregaria  (best:  (0%))
+   locusta migratoria  (best:  (0%))
+   tidda  (best:  (0%))
+   tiddi  (best:  (0%))
+   registani tiddi  (best:  (0%))
+   tiddi punjabi  (best:  (0%))
+   tidda punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: DIAMOND BACK MOTH
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (7):
+   diamond back moth  (best:  (0%))
+   dbm  (best:  (0%))
+   cabbage moth  (best:  (0%))
+   plutella xylostella  (best:  (0%))
+   hira pith patanga  (best:  (0%))
+   gobhi ka patanga  (best:  (0%))
+   heera pith keera punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: FLEA BEETLE
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (6):
+   flea beetle  (best:  (0%))
+   flea beetles  (best:  (0%))
+   phyllotreta cruciferae  (best:  (0%))
+   chaetocnema basalis  (best:  (0%))
+   pissu bhring  (best:  (0%))
+   pissu bhring punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: BARK BEETLE
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (8):
+   bark beetle  (best:  (0%))
+   bark beetles  (best:  (0%))
+   shot hole borer  (best:  (0%))
+   scolytus scolytus  (best:  (0%))
+   xylosandrus germanus  (best:  (0%))
+   chhal bhring  (best:  (0%))
+   chhal bedhak  (best:  (0%))
+   chhaal bhring punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: RICE HISPA
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (6):
+   rice hispa  (best:  (0%))
+   hispa  (best:  (0%))
+   dicladispa armigera  (best:  (0%))
+   chawal hispa  (best:  (0%))
+   dhan hispa  (best:  (0%))
+   chawal hispa punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: NEMATODE
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (14):
+   nematode  (best:  (0%))
+   nematodes  (best:  (0%))
+   root knot nematode  (best:  (0%))
+   cyst nematode  (best:  (0%))
+   lesion nematode  (best:  (0%))
+   reniform nematode  (best:  (0%))
+   meloidogyne incognita  (best:  (0%))
+   heterodera glycines  (best:  (0%))
+   pratylenchus penetrans  (best:  (0%))
+   rotylenchulus reniformis  (best:  (0%))
+   sutrakrami  (best:  (0%))
+   nematode hindi  (best:  (0%))
+   jad ganth  (best:  (0%))
+   sutarkrami punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: BLAST
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (14):
+   blast  (best:  (0%))
+   rice blast  (best:  (0%))
+   leaf blast  (best:  (0%))
+   neck blast  (best:  (0%))
+   node blast  (best:  (0%))
+   panicle blast  (best:  (0%))
+   collar blast  (best:  (0%))
+   magnaporthe oryzae  (best:  (0%))
+   pyricularia oryzae  (best:  (0%))
+   pyricularia grisea  (best:  (0%))
+   jhulsa  (best:  (0%))
+   patti jhulsa  (best:  (0%))
+   gardan jhulsa  (best:  (0%))
+   jhulsa punjabi blast  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: RUST
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (19):
+   rust  (best:  (0%))
+   leaf rust  (best:  (0%))
+   stem rust  (best:  (0%))
+   stripe rust  (best:  (0%))
+   yellow rust  (best:  (0%))
+   brown rust  (best:  (0%))
+   wheat rust  (best:  (0%))
+   soybean rust  (best:  (0%))
+   puccinia triticina  (best:  (0%))
+   puccinia graminis  (best:  (0%))
+   puccinia striiformis  (best:  (0%))
+   phakopsora pachyrhizi  (best:  (0%))
+   ratua  (best:  (0%))
+   gerui  (best:  (0%))
+   pila ratua  (best:  (0%))
+   bhura ratua  (best:  (0%))
+   tana ratua  (best:  (0%))
+   ratua punjabi  (best:  (0%))
+   gerui punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: BLIGHT
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (14):
+   blight  (best:  (0%))
+   leaf blight  (best:  (0%))
+   early blight  (best:  (0%))
+   late blight  (best:  (0%))
+   alternaria blight  (best:  (0%))
+   fire blight  (best:  (0%))
+   phytophthora infestans  (best:  (0%))
+   alternaria solani  (best:  (0%))
+   erwinia amylovora  (best:  (0%))
+   jhulsa  (best:  (0%))
+   patti jhulsa  (best:  (0%))
+   ageti jhulsa  (best:  (0%))
+   pachheti jhulsa  (best:  (0%))
+   jhulsa punjabi blight  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: POWDERY MILDEW
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (11):
+   powdery mildew  (best:  (0%))
+   white mold  (best:  (0%))
+   erysiphe graminis  (best:  (0%))
+   blumeria graminis  (best:  (0%))
+   podosphaera xanthii  (best:  (0%))
+   churnil asita  (best:  (0%))
+   safed churn  (best:  (0%))
+   bhasm rog  (best:  (0%))
+   safed choorni  (best:  (0%))
+   churni fafundi  (best:  (0%))
+   chitti fafundi punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: DOWNY MILDEW
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (7):
+   downy mildew  (best:  (0%))
+   plasmopara viticola  (best:  (0%))
+   sclerospora graminicola  (best:  (0%))
+   peronosclerospora sorghi  (best:  (0%))
+   mrduvromil asita  (best:  (0%))
+   nili fafund  (best:  (0%))
+   neeli fafundi punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: WILT
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (12):
+   wilt  (best:  (0%))
+   fusarium wilt  (best:  (0%))
+   verticillium wilt  (best:  (0%))
+   bacterial wilt  (best:  (0%))
+   fusarium oxysporum  (best:  (0%))
+   verticillium dahliae  (best:  (0%))
+   ralstonia solanacearum  (best:  (0%))
+   murjhana  (best:  (0%))
+   uktha  (best:  (0%))
+   mlani  (best:  (0%))
+   murjhana punjabi  (best:  (0%))
+   uktha punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: ROOT ROT
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (11):
+   root rot  (best:  (0%))
+   crown rot  (best:  (0%))
+   stem rot  (best:  (0%))
+   basal rot  (best:  (0%))
+   rhizoctonia solani  (best:  (0%))
+   pythium aphanidermatum  (best:  (0%))
+   fusarium solani  (best:  (0%))
+   jad galan  (best:  (0%))
+   jad sadan  (best:  (0%))
+   tana galan  (best:  (0%))
+   jarh galan punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: SMUT
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (12):
+   smut  (best:  (0%))
+   loose smut  (best:  (0%))
+   covered smut  (best:  (0%))
+   common smut  (best:  (0%))
+   head smut  (best:  (0%))
+   ustilago maydis  (best:  (0%))
+   ustilago tritici  (best:  (0%))
+   tilletia indica  (best:  (0%))
+   kand  (best:  (0%))
+   anavrit kand  (best:  (0%))
+   kandua  (best:  (0%))
+   kand punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: ANTHRACNOSE
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (7):
+   anthracnose  (best:  (0%))
+   bitter rot  (best:  (0%))
+   colletotrichum gloeosporioides  (best:  (0%))
+   colletotrichum capsici  (best:  (0%))
+   anthracnose hindi  (best:  (0%))
+   shyam varn  (best:  (0%))
+   anthracnose punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: LEAF SPOT
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (10):
+   leaf spot  (best:  (0%))
+   brown spot  (best:  (0%))
+   cercospora leaf spot  (best:  (0%))
+   septoria leaf spot  (best:  (0%))
+   helminthosporium leaf spot  (best:  (0%))
+   cercospora arachidicola  (best:  (0%))
+   helminthosporium oryzae  (best:  (0%))
+   patti dabba  (best:  (0%))
+   bhura dabba  (best:  (0%))
+   patti daag punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: DAMPING OFF
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (10):
+   damping off  (best:  (0%))
+   damping-off  (best:  (0%))
+   seedling rot  (best:  (0%))
+   collar rot  (best:  (0%))
+   pythium debaryanum  (best:  (0%))
+   rhizoctonia solani  (best:  (0%))
+   fusarium oxysporum  (best:  (0%))
+   aard wigalan  (best:  (0%))
+   ankur galan  (best:  (0%))
+   nursery galan punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: SHEATH BLIGHT
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (5):
+   sheath blight  (best:  (0%))
+   sheath rot  (best:  (0%))
+   rhizoctonia solani  (best:  (0%))
+   parn avaran jhulsa  (best:  (0%))
+   sheeth jhulsa punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: BACTERIAL LEAF BLIGHT
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (6):
+   bacterial leaf blight  (best:  (0%))
+   blb  (best:  (0%))
+   bacterial blight  (best:  (0%))
+   xanthomonas oryzae pv oryzae  (best:  (0%))
+   jivanu patti jhulsa  (best:  (0%))
+   bacterial jhulsa punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: TIKKA DISEASE
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (9):
+   tikka disease  (best:  (0%))
+   early leaf spot  (best:  (0%))
+   late leaf spot  (best:  (0%))
+   groundnut leaf spot  (best:  (0%))
+   cercospora arachidicola  (best:  (0%))
+   phaeoisariopsis personata  (best:  (0%))
+   tikka rog  (best:  (0%))
+   mungphali patti dabba  (best:  (0%))
+   tikka rog punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: CHARCOAL ROT
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (6):
+   charcoal rot  (best:  (0%))
+   dry rot  (best:  (0%))
+   macrophomina phaseolina  (best:  (0%))
+   koyala sadan  (best:  (0%))
+   charcoal wigalan  (best:  (0%))
+   kola galan punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: MOSAIC
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (10):
+   mosaic  (best:  (0%))
+   mosaic virus  (best:  (0%))
+   mosaic disease  (best:  (0%))
+   tobacco mosaic virus  (best:  (0%))
+   cucumber mosaic virus  (best:  (0%))
+   tmv  (best:  (0%))
+   cmv  (best:  (0%))
+   mosaic hindi  (best:  (0%))
+   mosaic rog  (best:  (0%))
+   mozek punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: YELLOW MOSAIC
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (11):
+   yellow mosaic  (best:  (0%))
+   yellow mosaic virus  (best:  (0%))
+   ymv  (best:  (0%))
+   soybean yellow mosaic  (best:  (0%))
+   mungbean yellow mosaic  (best:  (0%))
+   mungbean yellow mosaic virus  (best:  (0%))
+   mymv  (best:  (0%))
+   pila mosaic  (best:  (0%))
+   pilapan  (best:  (0%))
+   pila rog  (best:  (0%))
+   peela mozek punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: TUNGRO
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (9):
+   tungro  (best:  (0%))
+   rice tungro  (best:  (0%))
+   rice tungro virus  (best:  (0%))
+   rtv  (best:  (0%))
+   rice tungro bacilliform virus  (best:  (0%))
+   rtbv  (best:  (0%))
+   tungro hindi  (best:  (0%))
+   dhan tungro  (best:  (0%))
+   tungro punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: SUCKING PEST
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (8):
+   sucking pest  (best:  (0%))
+   sucking insect  (best:  (0%))
+   sap sucker  (best:  (0%))
+   sap sucking  (best:  (0%))
+   hemiptera  (best:  (0%))
+   ras chusak  (best:  (0%))
+   ras chusak keet  (best:  (0%))
+   ras chusna vala keera punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
+──────────────────────────────────────────────────
+PEST: LEAF CURL
+EPPO codes: not found
+EPPO total synonyms available: 0
+
+✅ Confirmed (0):
+
+⚠️  Not in EPPO — review (8):
+   leaf curl  (best:  (0%))
+   cotton leaf curl  (best:  (0%))
+   chilli leaf curl  (best:  (0%))
+   cotton leaf curl virus  (best:  (0%))
+   clcv  (best:  (0%))
+   patti mod rog  (best:  (0%))
+   patti curl  (best:  (0%))
+   patti mod rog punjabi  (best:  (0%))
+
+➕ Consider adding from EPPO (0):
+
