@@ -1,41 +1,30 @@
 """
-STAGE 2 — Keyword / Regex / Fuzzy Extraction
-What this does:
-  Fast, zero-cost extraction using three layers:
-    A. Exact match against a multilingual pest dictionary
-    B. Regex for multi-word patterns (handles spacing variants)
-    C. Fuzzy match (catches typos and transliteration variants)
+STAGE 2 — Keyword / Regex / Fuzzy Extraction  (v6)
+====================================================
+Changes v6:
+  - Extended _PEST_REGEX: girdle beetle, lepidopteran, rats/rodents, चूहे, 
+    गर्डल बीटल, रस चूसक, semi-looper, thrips, jassid added
+  - pest_text_english_google: added Google-translate variant patterns
+    (e.g. "white mosquito"→whitefly, "army worm"→armyworm, "caterpillar"→इल्ली)
+  - symptoms: runs ONLY on combined `text` column (QueryText + [ANS] + KccAns)
+    output is bilingual — if pattern is Hindi→Hindi, English→English
+  - Dropped: text_english_google, pesticide_detail, pesticide, pest, 
+    is_pest_relevant, lang_detected columns
 
-  Three-layer keyword extraction that handles the nested JSON pest dict format:
-  group → group_aliases → {english, hindi_devanagari, hindi_roman,
-                            punjabi_gurmukhi, punjabi_roman}
-       → species → {scientific, english, hindi_devanagari, ...}
- 
-Output columns filled here:
-  lang_detected      — which script/language the match came from
-  evidence           — exact phrase that matched
-  pest               — "group | species" or just "group" if only group matched
-  pesticide          — extracted from KccAns text
-  confidence         — 1.0 keyword / 0.85 fuzzy
-  extraction_source  — keyword | fuzzy
-  detection_method   — keyword:english | keyword:hindi_devanagari | fuzzy:english | etc.
-  processing_status  — processed | no_match | skipped | error
-
-FIX NOTES (v3):
-  - Stage2-matched rows now go to LLM too (status = "partial") so LLM can:
-      * find additional pests missed by keyword (e.g. तना मक्खी after सफेद मक्खी)
-      * fill pesticide_detail with structured JSON
-  - extract_pesticide() now only runs on answer part (not full text) and
-    uses tighter regex to avoid grabbing entire sentences as pesticide names
-  - Symptoms dedup: pipe-join deduplicates on normalised label
-  - फफूंद जनित रोग / fungal attack → SYMPTOM, not pest (moved to symptom patterns)
-  - Wild animals (नीलगाय, जंगली जानवर etc.) flagged as pest_relevant in ingest
+Column → source mapping (printed at end):
+  pest_QueryText                : keyword/regex/fuzzy on QueryText only
+  pest_KccAns                   : keyword/regex/fuzzy on KccAns only (raw Hindi/regional)
+  pest_text_english_google      : keyword/regex/fuzzy on KccAns_text_english_google
+  pesticide_KccAns              : regex on KccAns only
+  pesticide_text_english_google : regex on KccAns_text_english_google only
+  keyword_match                 : all evidence phrases from all 3 sources merged
+  symptoms                      : keyword patterns on `text` column ONLY (bilingual)
 """
 
 import re
+import json
 import pandas as pd
 from rapidfuzz import fuzz
-import json
 from pathlib import Path
 
 LANG_KEYS = {
@@ -51,17 +40,18 @@ LANG_KEYS = {
 }
 
 PEST_DICT_PATH = Path("pests.json")
+
 def _load_and_flatten(path: Path) -> list[dict]:
     with open(path, "r", encoding="utf-8") as f:
         pest_dict = json.load(f)
- 
     print(f"[extract] Loaded {len(pest_dict)} pest groups from {path.name}")
     entries = []
- 
     for group_name, group_data in pest_dict.items():
-        aliases  = group_data.get("group_aliases", {})
+        aliases = {
+            k: v for k, v in group_data.items()
+            if isinstance(v, list)
+        }
         verified = aliases.get("verified", {})
- 
         for lang_key, terms in aliases.items():
             if lang_key == "verified" or not isinstance(terms, list):
                 continue
@@ -78,7 +68,6 @@ def _load_and_flatten(path: Path) -> list[dict]:
                         "scientific": None,
                         "verified":   v_status,
                     })
- 
         for species_name, sp_data in group_data.get("species", {}).items():
             sci    = sp_data.get("scientific", "")
             sp_ver = sp_data.get("verified", {})
@@ -98,413 +87,213 @@ def _load_and_flatten(path: Path) -> list[dict]:
                             "scientific": sci,
                             "verified":   v_status,
                         })
- 
-    # Longest variants first so "stem borer" matches before "borer"
     entries.sort(key=lambda x: len(x["variant"]), reverse=True)
     print(f"[extract] Built lookup with {len(entries)} total variants")
     return entries
- 
+
 INDEX = _load_and_flatten(PEST_DICT_PATH)
- 
+
 FUZZ_THRESHOLD = 93
 MIN_WORD_LEN   = 5
- 
- 
-#REGEX PATTERNS for multi-word pests (e.g. "stem borer" vs "stemborer")
+
+# ── Pest regex ────────────────────────────────────────────────────────────────
+# Each pattern covers spacing/spelling/script/transliteration variants.
+# Google-translate artifact patterns included for pest_text_english_google column.
 _PEST_REGEX = {
-    "leaf miner":           re.compile(r"leaf[\s\-]*miner", re.IGNORECASE),
-    "stem borer":           re.compile(r"stem[\s\-]*borer", re.IGNORECASE),
-    "whitefly":             re.compile(r"white[\s\-]*fly", re.IGNORECASE),
-    "pod borer":            re.compile(r"pod[\s\-]*borer", re.IGNORECASE),
-    "shoot fly":            re.compile(r"shoot[\s\-]*fly", re.IGNORECASE),
-    "fruit fly":            re.compile(r"fruit[\s\-]*fly", re.IGNORECASE),
-    "mealy bug":            re.compile(r"mealy[\s\-]*bug", re.IGNORECASE),
-    "brown plant hopper":   re.compile(r"brown[\s\-]*plant[\s\-]*hopper", re.IGNORECASE),
-    "root rot":             re.compile(r"root[\s\-]*rot", re.IGNORECASE),
-    "powdery mildew":       re.compile(r"powdery[\s\-]*mildew", re.IGNORECASE),
-    "yellow mosaic":        re.compile(r"yellow[\s\-]*mosaic", re.IGNORECASE),
-    # FIX: tana makkhi (stem fly) — slash/space separated in text
-    "stem fly":             re.compile(r"tana[\s\-]*makkhi|तना[\s/]*मक्खी", re.IGNORECASE),
-    "sucking pest":         re.compile(r"sucking[\s\-]*pest", re.IGNORECASE),
-    "root insect":          re.compile(r"root[\s\-]*insect", re.IGNORECASE),
-    "wild animal":          re.compile(r"wild[\s\-]*animal|जंगली[\s]*जानवर", re.IGNORECASE),
-    "nilgai":               re.compile(r"नीलगाय|nilgai|neel\s*gai", re.IGNORECASE),
+    # ── Common insects ──
+    "leaf miner":         re.compile(r"leaf[\s\-]*miner", re.IGNORECASE),
+    "stem borer":         re.compile(r"stem[\s\-]*borer|तना\s*छेदक", re.IGNORECASE),
+    "whitefly":           re.compile(r"white[\s\-]*fl(?:y|ies)|white\s*mosqu?i?t?o?s?|सफेद\s*मक्खी|सफेद\s*मच्छर", re.IGNORECASE),
+    "pod borer":          re.compile(r"pod[\s\-]*borer|फली\s*छेदक", re.IGNORECASE),
+    "shoot fly":          re.compile(r"shoot[\s\-]*fly", re.IGNORECASE),
+    "fruit fly":          re.compile(r"fruit[\s\-]*fly", re.IGNORECASE),
+    "mealy bug":          re.compile(r"mealy[\s\-]*bug", re.IGNORECASE),
+    "brown plant hopper": re.compile(r"brown[\s\-]*plant[\s\-]*hopper", re.IGNORECASE),
+    "stem fly":           re.compile(r"tana[\s\-]*makkhi|तना[\s/]*मक्खी", re.IGNORECASE),
+
+    # ── Sucking pests — all variants ──
+    "sucking pest":       re.compile(
+        r"sucking[\s\-]*(?:pest|insect|bug)s?"
+        r"|सकिंग\s*पेस्ट"
+        r"|रस[\s]*चूस(?:ने|क|क)\s*(?:वाले?\s*)?कीट"
+        r"|रसचूसने\s*वाले\s*कीट"
+        r"|रस\s*चूसक\s*कीट",
+        re.IGNORECASE),
+
+    # ── Caterpillar / larva / इल्ली — many variants ──
+    "caterpillar":        re.compile(
+        r"caterpill?ar[s]?"
+        r"|larva[e]?|larvae"
+        r"|इल्ल[ीि][यं]?ों?"
+        r"|इल्ल[ीि]"
+        r"|हरि?\s*इल्ली"
+        r"|सुंड[ी]?"
+        r"|ਸੁੰਡ",
+        re.IGNORECASE),
+
+    # ── Lepidopteran ──
+    "lepidopteran":       re.compile(
+        r"lepidopter[ae]n?\s*(?:insect)?"
+        r"|lapi[dt]opter"
+        r"|लैपिडोप्टेरन"
+        r"|लेपिडॉप्टेरन"
+        r"|लेपिडोप्टेरन",
+        re.IGNORECASE),
+
+    # ── Semi-looper ──
+    "semi looper":        re.compile(r"semi[\s\-]*looper", re.IGNORECASE),
+
+    # ── Thrips ──
+    "thrips":             re.compile(r"\bthrips?\b|थ्रिप्स", re.IGNORECASE),
+
+    # ── Jassid / leaf hopper ──
+    "jassid":             re.compile(r"\bjassid[s]?\b|जैसिड|जसीद|jas[s]?id", re.IGNORECASE),
+
+    # ── Root related ──
+    "root insect":        re.compile(r"root[\s\-]*insect|जड़[\s]*(?:कीट|कीड़े?|से\s*सम्बंधित\s*कीट)", re.IGNORECASE),
+    "root rot":           re.compile(r"root[\s\-]*rot|जड़\s*सड़न|जड़\s*गलन", re.IGNORECASE),
+    "white grub":         re.compile(r"white[\s\-]*grub|सफेद[\s]*गिडार|गिडार", re.IGNORECASE),
+
+    # ── Girdle beetle ──
+    "girdle beetle":      re.compile(r"girdle[\s\-]*beetle|गर्डल\s*बीटल|गिर्डल\s*बीटल", re.IGNORECASE),
+
+    # ── Rats / rodents ──
+    "rat":                re.compile(
+        r"\brats?\b|rodents?\s*(?:attack)?"
+        r"|चूह[ेोों]"
+        r"|मूषक",
+        re.IGNORECASE),
+
+    # ── Fall armyworm ──
+    "fall armyworm":      re.compile(
+        r"fall[\s\-]*army[\s\-]*worm"
+        r"|फाल[\s]*आर्मी[\s]*वर्म"
+        r"|फॉल[\s]*आर्मी"
+        r"|सैनिक\s*कीट",
+        re.IGNORECASE),
+
+    # ── Fungal attack — treated as pest per user request ──
+    "fungal attack":      re.compile(
+        r"fungal[\s\-]*attack"
+        r"|फफूंद[\s]*जनित[\s]*रोग"
+        r"|फफूंदी\s*(?:रोग|का\s*प्रकोप)?",
+        re.IGNORECASE),
+
+    # ── Wild animals ──
+    "wild animal":        re.compile(r"wild[\s\-]*animal|जंगली[\s]*जानवर", re.IGNORECASE),
+    "nilgai":             re.compile(r"नीलगाय|nilgai|neel\s*gai", re.IGNORECASE),
+
+    # ── Weeds ──
+    "broad leaf weed":    re.compile(
+        r"broad[\s\-]*leaf[\s\-]*weed"
+        r"|चौड़ी[\s]*पत्ती[\s]*(?:के\s*)?(?:वाले\s*)?खरपतवार?"
+        r"|चौड़ी\s*पत्ती\s*वाले"
+        r"|चौड़े[\s]*(?:और[\s]*संकरे\s*)?खरपतवार",
+        re.IGNORECASE),
+    "narrow leaf weed":   re.compile(
+        r"narrow[\s\-]*(?:leaf[\s\-]*)?weed"
+        r"|grassy[\s\-]*weed"
+        r"|सकरी[\s]*पत्ती[\s]*(?:के\s*)?खरपतवार?"
+        r"|घांस?\s*कुल[\s]*(?:के\s*)?खरपतवार?"
+        r"|संकरी[\s]*(?:एवं\s*)?(?:पत्ती)?",
+        re.IGNORECASE),
+
+    # ── Mildew / blight / wilt ──
+    "powdery mildew":     re.compile(r"powdery[\s\-]*mildew", re.IGNORECASE),
+    "yellow mosaic":      re.compile(r"yellow[\s\-]*mosaic", re.IGNORECASE),
 }
 
-# ── Symptom patterns ──────────────────────────────────────────────────────────
-# NOTE: फफूंद जनित रोग / fungal attack are SYMPTOMS, not pests.
-# They go in the symptoms column only.
+# ── Symptom patterns — bilingual, run on `text` column only ──────────────────
+# Each tuple: (pattern, english_label, hindi_label)
+# If both scripts present, both labels returned.
 _SYMPTOM_PATTERNS = [
-    # English
-    (r"yellow(?:ing|ish)?\s+(?:of\s+)?(?:leaves?|leaf|foliage|plant|crop)", "yellowing of leaves"),
-    (r"leaves?\s+(?:turn(?:ing)?\s+)?yellow",          "yellowing of leaves"),
-    (r"leaf\s+curl(?:ing)?",                            "leaf curling"),
-    (r"dead\s+heart",                                   "dead heart"),
-    (r"holes?\s+in\s+(?:stem|stalk|leaf|leaves?)",     "holes in stem/leaf"),
-    (r"stunted\s+growth",                               "stunted growth"),
-    (r"wilting?",                                       "wilting"),
-    (r"white\s+powder(?:y)?",                           "white powdery growth"),
-    (r"brown(?:ing)?\s+(?:of\s+)?(?:tips?|leaves?|edges?)", "browning of leaves"),
-    (r"\bfungal\s+attack\b",                            "fungal attack"),          # symptom
-    (r"fungal\s+(?:disease|infection|effect)",          "fungal disease"),         # symptom
-    (r"\byellowing\b",                                  "yellowing"),
-    # Hindi
-    (r"पत्त[ियों]+\s*पील[ीिा]",                        "पत्तियां पीली होना"),
-    (r"\bपीलापन\b",                                     "पीलापन"),
-    (r"पत्त[ियों]+\s*मुड़",                            "पत्ती मुड़ना"),
-    (r"सफेद\s*चूर्ण",                                  "सफेद चूर्ण"),
-    (r"तना\s*सड़",                                     "तना सड़न"),
-    (r"मुरझा",                                          "मुरझाना"),
-    (r"पत्त[ियों]+\s*(?:पर\s*)?(?:दाग|धब्बे)",        "पत्तियों पर दाग/धब्बे"),
-    (r"झुलस",                                           "झुलसा"),
-    (r"उकठ",                                            "उकठा"),
-    (r"फफूंद\s*जनित\s*रोग",                           "फफूंद जनित रोग"),        # symptom/disease
-    (r"जड़\s*(?:गलन|सड़न)",                            "जड़ गलन"),
-    (r"पत्त[ियों]+\s*का\s*(?:पीला|मुड़)",             "पत्ती पीली/मुड़ना"),
-]
- 
-_SYMPTOM_COMPILED = [
-    (re.compile(p, re.IGNORECASE), label) for p, label in _SYMPTOM_PATTERNS
+    (re.compile(r"yellow(?:ing|ish)?\s+(?:of\s+)?(?:leaves?|leaf|foliage|plant|crop)|leaves?\s+(?:turn(?:ing)?\s+)?yellow|\byellowing\b", re.IGNORECASE),
+     "yellowing of leaves", "पत्तियां पीली होना"),
+    (re.compile(r"leaf\s+curl(?:ing)?", re.IGNORECASE),
+     "leaf curling", "पत्ती मुड़ना"),
+    (re.compile(r"dead\s+heart", re.IGNORECASE),
+     "dead heart", None),
+    (re.compile(r"holes?\s+in\s+(?:stem|stalk|leaf|leaves?)", re.IGNORECASE),
+     "holes in stem/leaf", None),
+    (re.compile(r"stunted\s+growth", re.IGNORECASE),
+     "stunted growth", None),
+    (re.compile(r"wilting?", re.IGNORECASE),
+     "wilting", "मुरझाना"),
+    (re.compile(r"white\s+powder(?:y)?", re.IGNORECASE),
+     "white powdery growth", "सफेद चूर्ण"),
+    (re.compile(r"brown(?:ing)?\s+(?:of\s+)?(?:tips?|leaves?|edges?)", re.IGNORECASE),
+     "browning of leaves", None),
+    # Hindi-only patterns
+    (re.compile(r"पत्त[ियों]+\s*पील[ीिा]|पत्त[ियों]+\s*का\s*(?:पीला|मुड़)", re.IGNORECASE),
+     None, "पत्तियां पीली होना"),
+    (re.compile(r"\bपीलापन\b", re.IGNORECASE),
+     None, "पीलापन"),
+    (re.compile(r"पत्त[ियों]+\s*मुड़", re.IGNORECASE),
+     None, "पत्ती मुड़ना"),
+    (re.compile(r"सफेद\s*चूर्ण", re.IGNORECASE),
+     None, "सफेद चूर्ण"),
+    (re.compile(r"तना\s*सड़|तना\s*गलन", re.IGNORECASE),
+     None, "तना सड़न"),
+    (re.compile(r"पत्त[ियों]+\s*(?:पर\s*)?(?:दाग|धब्बे)", re.IGNORECASE),
+     None, "पत्तियों पर दाग/धब्बे"),
+    (re.compile(r"झुलस", re.IGNORECASE),
+     None, "झुलसा"),
+    (re.compile(r"उकठ", re.IGNORECASE),
+     None, "उकठा"),
+    (re.compile(r"जड़\s*(?:गलन|सड़न)", re.IGNORECASE),
+     None, "जड़ गलन"),
 ]
 
-HINDI_SUFFIXES = re.compile(
-    r"(ों|ओं|ियों|ियाँ|िया|ियां|ें|एं|ाएं|ाओं|वाला|वाली|वाले|कर|ने|में|का|की|के|को|से|पर|ना|नी|नें)$"
-)
-PUNJABI_SUFFIXES = re.compile(
-    r"(ਾਂ|ਾਂ|ੀਆਂ|ੇ|ਾਂ|ਵਾਲਾ|ਵਾਲੀ|ਵਾਲੇ|ਦਾ|ਦੀ|ਦੇ|ਨੂੰ|ਤੋਂ|ਵਿੱਚ)$"
-)
+def _contains_hindi(text: str) -> bool:
+    return bool(re.search(r'[\u0900-\u097F]', text))
 
-def _stem(word: str) -> str:
-    w = HINDI_SUFFIXES.sub("", word.strip())
-    w = PUNJABI_SUFFIXES.sub("", w.strip())
-    return w
+def _contains_english(text: str) -> bool:
+    return bool(re.search(r'[A-Za-z]', text))
 
 def extract_symptoms(text: str) -> str:
-    """Return pipe-separated UNIQUE symptom phrases found in text."""
+    """
+    Run symptom patterns on the `text` column (QueryText + [ANS] + KccAns).
+    Output is bilingual:
+      - If text has Hindi and pattern has Hindi label → include Hindi
+      - If text has English and pattern has English label → include English
+      - If both → include both (deduped)
+    """
     if not isinstance(text, str):
         return ""
-    found = []
-    seen  = set()
-    for pattern, label in _SYMPTOM_COMPILED:
-        # Normalise label for dedup (strip whitespace, lowercase)
-        norm = label.strip().lower()
-        if pattern.search(text) and norm not in seen:
-            seen.add(norm)
-            found.append(label)
+
+    has_hindi   = _contains_hindi(text)
+    has_english = _contains_english(text)
+    found, seen = [], set()
+
+    for pattern, en_label, hi_label in _SYMPTOM_PATTERNS:
+        if not pattern.search(text):
+            continue
+        # Add English label if text has English and label exists
+        if has_english and en_label:
+            norm = en_label.strip().lower()
+            if norm not in seen:
+                seen.add(norm)
+                found.append(en_label)
+        # Add Hindi label if text has Hindi and label exists
+        if has_hindi and hi_label:
+            norm = hi_label.strip().lower()
+            if norm not in seen:
+                seen.add(norm)
+                found.append(hi_label)
+
     return " | ".join(found) if found else ""
- 
-
-PESTICIDE_DICT = {
-    "imidacloprid": {
-        "aliases": ["imidacloprid", "इमिडाक्लोप्रिड", "imidakloprid",
-                    "confidor", "admire", "gaucho", "imidacloprid 17.8 sl",
-                    "imidacloprid 70 ws"],
-        "for_pests": ["aphid", "whitefly", "jassid", "thrips",
-                      "brown plant hopper", "mealy bug"],
-    },
-    "thiamethoxam": {
-        "aliases": ["thiamethoxam", "थायामेथोक्सम", "actara", "cruiser",
-                    "thiamethoxam 25 wg"],
-        "for_pests": ["aphid", "whitefly", "jassid", "thrips"],
-    },
-    "dimethoate": {
-        "aliases": ["dimethoate", "डाइमेथोएट", "rogor", "रोगर",
-                    "dimethoate 30 ec"],
-        "for_pests": ["aphid", "jassid", "mite", "thrips"],
-    },
-    "chlorpyrifos": {
-        "aliases": ["chlorpyrifos", "क्लोरपायरीफॉस", "क्लोरपाइरीफॉस",
-                    "क्लोरोपाइरीफास",
-                    "dursban", "coroban", "chlorpyrifos 20 ec"],
-        "for_pests": ["stem borer", "fall armyworm", "pink bollworm",
-                      "shoot fly", "white grub"],
-    },
-    "emamectin benzoate": {
-        "aliases": ["emamectin benzoate", "इमामेक्टिन बेंजोएट",
-                    "proclaim", "emaben", "emamectin 5 sg"],
-        "for_pests": ["fall armyworm", "stem borer", "fruit borer"],
-    },
-    "cartap hydrochloride": {
-        "aliases": ["cartap hydrochloride", "cartap", "कार्टेप",
-                    "caldan", "padan", "cartap 4g"],
-        "for_pests": ["stem borer", "leaf folder"],
-    },
-    "mancozeb": {
-        "aliases": ["mancozeb", "मैनकोजेब", "dithane m-45",
-                    "indofil m-45", "mancozeb 75 wp"],
-        "for_pests": ["early blight", "late blight", "downy mildew", "rust"],
-    },
-    "carbendazim": {
-        "aliases": ["carbendazim", "कार्बेन्डाज़िम", "bavistin",
-                    "carbendazim 50 wp"],
-        "for_pests": ["powdery mildew", "wilt", "sheath blight"],
-    },
-    "propiconazole": {
-        "aliases": ["propiconazole", "प्रोपिकोनाज़ोल", "tilt",
-                    "propiconazole 25 ec"],
-        "for_pests": ["rust", "sheath blight", "powdery mildew"],
-    },
-    "glyphosate": {
-        "aliases": ["glyphosate", "ग्लाइफोसेट", "roundup",
-                    "glyphosate 41 sl"],
-        "for_pests": ["weed"],
-    },
-    "pendimethalin": {
-        "aliases": ["pendimethalin", "पेन्डीमेथालिन", "stomp",
-                    "pendimethalin 30 ec"],
-        "for_pests": ["weed"],
-    },
-    "abamectin": {
-        "aliases": ["abamectin", "अबामेक्टिन", "vertimec",
-                    "abamectin 1.8 ec"],
-        "for_pests": ["mite", "thrips"],
-    },
-    "fipronil": {
-        "aliases": ["fipronil", "फिप्रोनिल", "regent", "fipronil 5 sc"],
-        "for_pests": ["stem borer", "termite", "white grub"],
-    },
-}
 
 
-def _stem_indic(word: str) -> str:
-    w = HINDI_SUFFIXES.sub("", word)
-    w = PUNJABI_SUFFIXES.sub("", w)
-    return w.strip()
+# ── Pesticide extraction ──────────────────────────────────────────────────────
 
-
-def _build_pesticide_lookup(d: dict) -> list[tuple]:
-    rows = []
-    for ai, data in d.items():
-        for alias in data["aliases"]:
-            rows.append((alias.lower().strip(), ai))
-    return sorted(rows, key=lambda x: len(x[0]), reverse=True)
- 
-PESTICIDE_INDEX = _build_pesticide_lookup(PESTICIDE_DICT)
-
-def _is_latin(text: str) -> bool:
-    return sum(1 for c in text if ord(c) < 591) / max(len(text), 1) > 0.8
- 
-def normalize(text: str) -> str:
-    text = text.lower()
-    text = re.sub(r"[^\w\s\u0900-\u097F\u0A00-\u0A7F]", " ", text)
-    text = re.sub(r"\s+", " ", text)
-    return text.strip()
- 
-def _dedup_pest_field(pest_str: str) -> str:
-    if not isinstance(pest_str, str) or not pest_str.strip():
-        return pest_str
-    parts = [p.strip() for p in pest_str.split("|") if p.strip()]
-    seen, unique = set(), []
-    for p in parts:
-        if p.lower() not in seen:
-            seen.add(p.lower())
-            unique.append(p)
-    return " | ".join(unique)
- 
-def _format_pest_field(group: str, species: str | None) -> str:
-    return f"{group} | {species}" if species else group
-
-# ─────────────────────────────────────────────────────────────────────────────
-# PEST EXTRACTION
-# ─────────────────────────────────────────────────────────────────────────────
- 
-def _match_part(text: str, source: str = "") -> list[dict]:
-    if not text or not text.strip():
-        return []
- 
-    text_orig = text
-    text_norm = normalize(text)
-    found = {}
- 
-    # ── Layer A: Exact match ─────────────────────────────────────────────────
-    for entry in INDEX:
-        variant  = entry["variant"]
-        lang_key = entry["lang_key"]
-        key      = (variant, lang_key)
-        if key in found:
-            continue
- 
-        if _is_latin(variant):
-            m = re.search(r"\b" + re.escape(variant) + r"\b", text_norm)
-            if m:
-                orig = re.search(r"\b" + re.escape(variant) + r"\b",
-                                  text_orig, re.IGNORECASE)
-                matched_original = orig.group(0) if orig else m.group(0)
-                found[key] = {**entry,
-                               "matched_original": matched_original,
-                               "confidence": 1.0, "method": "keyword",
-                               "source": source}
-        else:
-            text_lower = text_orig.lower()
-            if variant in text_lower:
-                idx_pos = text_lower.find(variant)
-                matched_original = text_orig[idx_pos: idx_pos + len(variant)]
-                found[key] = {**entry,
-                               "matched_original": matched_original,
-                               "confidence": 1.0, "method": "keyword",
-                               "source": source}
- 
-    # ── Layer B: Regex patterns for slash/space variants ─────────────────────
-    for pest_name, pattern in _PEST_REGEX.items():
-        m = pattern.search(text_orig)
-        if m:
-            key = (pest_name.lower(), "regex")
-            if key not in found:
-                found[key] = {
-                    "variant":    pest_name.lower(),
-                    "lang_key":   "regex",
-                    "lang_tag":   "en",
-                    "group":      pest_name,
-                    "species":    None,
-                    "scientific": None,
-                    "verified":   "regex",
-                    "matched_original": m.group(0),
-                    "confidence": 1.0,
-                    "method":     "regex",
-                    "source":     source,
-                }
-
-    # ── Layer C: Stem match for Indic (plurals, inflections) ─────────────────
-    already_matched_variants = {k[0] for k in found}
-    tokens = text_orig.split()
- 
-    for token in tokens:
-        if len(token) < 3:
-            continue
-        token_stem = _stem(token.lower())
-        if len(token_stem) < 3:
-            continue
- 
-        for entry in INDEX:
-            variant  = entry["variant"]
-            lang_key = entry["lang_key"]
-            key      = (variant, lang_key)
- 
-            if key in found or _is_latin(variant):
-                continue
- 
-            variant_stem = _stem(variant)
-            if len(variant_stem) < 3:
-                continue
- 
-            if token_stem == variant_stem:
-                found[key] = {**entry,
-                               "matched_original": token,
-                               "confidence": 0.95,
-                               "method": "keyword_stem",
-                               "source": source}
- 
-    # ── Layer D: Fuzzy (Latin only, for typos) ───────────────────────────────
-    words = text_norm.split()
-    for word in words:
-        if word.isnumeric() or len(word) < MIN_WORD_LEN:
-            continue
-        for entry in INDEX:
-            variant  = entry["variant"]
-            lang_key = entry["lang_key"]
-            key      = (variant, lang_key)
-            if key in found or len(variant) < MIN_WORD_LEN or not _is_latin(variant):
-                continue
-            score = fuzz.ratio(word, variant)
-            if score >= FUZZ_THRESHOLD:
-                orig = re.search(r"\b" + re.escape(word) + r"\b",
-                                  text_orig, re.IGNORECASE)
-                matched_original = orig.group(0) if orig else word
-                found[key] = {**entry,
-                               "matched_original": matched_original,
-                               "confidence": round(score / 100, 2),
-                               "method": "fuzzy",
-                               "source": source}
- 
-    return list(found.values())
-
-def extract_pests(text: str) -> dict:
-    """
-    Split text on [ANS] marker, match each part separately, merge results.
-    Dedup key = (variant, lang_key) — preserves same pest in multiple languages.
-    pest field = pipe-separated ORIGINAL WORDS from text.
-    """
-    if not isinstance(text, str) or not text.strip():
-        return _empty_result()
- 
-    if "[ANS]" in text:
-        query_part, ans_part = text.split("[ANS]", 1)
-    else:
-        query_part, ans_part = "", text
- 
-    matches_q   = _match_part(query_part, source="query")
-    matches_ans = _match_part(ans_part,   source="answer")
- 
-    # Merge — deduplicate by (variant, lang_key)
-    all_matches = {}
-    for m in matches_q + matches_ans:
-        key = (m["variant"], m["lang_key"])
-        if key not in all_matches:
-            all_matches[key] = m
- 
-    if not all_matches:
-        return _empty_result()
- 
-    matches_list = sorted(all_matches.values(),
-                          key=lambda x: x["confidence"], reverse=True)
- 
-    # Build pest field from original words — preserve order, deduplicate by word
-    seen_words = set()
-    pest_parts = []
-    for m in matches_list:
-        word = m["matched_original"]
-        if word.lower() not in seen_words:
-            seen_words.add(word.lower())
-            pest_parts.append(word)
- 
-    pest_field = " | ".join(pest_parts)
-    best       = matches_list[0]
- 
-    evidence = " | ".join(
-        dict.fromkeys(m["matched_original"] for m in matches_list)
-    )
- 
-    return {
-        "pest":              pest_field,
-        "lang_detected":     best["lang_tag"],
-        "lang_key":          best["lang_key"],
-        "evidence":          evidence,
-        "confidence":        best["confidence"],
-        "extraction_source": best["method"],
-        "detection_method":  f"{best['method']}:{best['lang_key']}",
-        "all_matches":       matches_list,
-    }
- 
-  
-def _empty_result() -> dict:
-    return {
-        "pest": "", "lang_detected": "", "lang_key": "",
-        "evidence": "", "confidence": 0.0,
-        "extraction_source": "", "detection_method": "",
-        "all_pests": [],
-    }
- 
-# ─────────────────────────────────────────────────────────────────────────────
-# PESTICIDE EXTRACTION
-# FIX: Only run on the ANSWER part (after [ANS]).
-#      Use tighter regex — require formulation or dose marker to anchor matches,
-#      preventing entire sentences being captured as pesticide names.
-# ─────────────────────────────────────────────────────────────────────────────
-
-# Named agrochemicals anchor — catches brand/generic names even without formulation
 _PESTICIDE_NAMED = re.compile(
     r"""
-    # Indic active ingredient (2+ chars) optionally followed by formulation/dose
     (?:[\u0900-\u097F\u0A00-\u0A7F][^\u0000-\u0040\u005B-\u0060\u007B-\u00BF]{1,40}?)
     (?:
-        # formulation code
         (?:\s+\d+(?:\.\d+)?(?:\s*%|w/w|w/v)?\s*
            (?:EC|WP|SC|SL|SG|WG|FS|WDG|WS|ई\.सी\.|एससी|डब्ल्यूपी|एसजी|डब्ल्यूडीजी|डब्ल्यूजी|एसएल|WP))
-        |
-        # OR brand name in parens
-        (?:\s*\([^)]{2,80}\))
+        |(?:\s*\([^)]{2,80}\))
     )
-    # Optional dose after formulation/brand
     (?:\s+\d+(?:[,\-]\d+)?\s*(?:ml|g|kg|liter|litre|ली|मिली|ग्राम|किलो|एमएल|मिलीलीटर|किलोग्राम|ltr|gram)
        (?:\s*(?:per|प्रति)\s*\w+)?)?
     """,
@@ -513,13 +302,11 @@ _PESTICIDE_NAMED = re.compile(
 
 _PESTICIDE_LATIN = re.compile(
     r"""
-    # Latin active ingredient
     [A-Za-z][A-Za-z\s\-\.]{3,40}?
     (?:
         (?:\s+\d+(?:\.\d+)?(?:\s*%|w/w|w/v)?\s*
            (?:EC|WP|SC|SL|SG|WG|FS|WDG|WS))
-        |
-        (?:\s*\([^)]{2,80}\))
+        |(?:\s*\([^)]{2,80}\))
     )
     (?:\s+\d+(?:[,\-]\d+)?\s*(?:ml|g|kg|liter|litre|gram)
        (?:\s*(?:per|प्रति)\s*\w+)?)?
@@ -527,23 +314,21 @@ _PESTICIDE_LATIN = re.compile(
     re.VERBOSE | re.IGNORECASE
 )
 
-# Fertilizer pattern — these are always recognisable by name
 _FERTILIZER = re.compile(
-    r"(?:नैनो\s*(?:डी\s*ए\s*पी|यूरिया|DAP|dap)"   # ← ADD at start
+    r"(?:नैनो\s*(?:डी\s*ए\s*पी|यूरिया|DAP|dap)"
     r"|N\s*P\s*K\s*\d+:\d+:\d+|NPK\s*\d+:\d+:\d+"
-    r"|एन\.पी\.के\.\s*\d+:\d+:\d+"                  # ← ADD dotted form
     r"|DAP|यूरिया|Urea|MOP|म्यूरेट\s*ऑफ\s*पोटाश"
     r"|[Zz]inc\s*[Ss]ulphate|जिंक\s*सल्फेट"
-    r"|[Ff]errous\s*[Ss]ulphate|फेरस\s*सल्फेट"
     r"|बोरॉन|Boron|[Ss]ulfur\b|सल्फर"
-    r"|ह्यूमिक\s*एसिड|humic\s*acid"                 # ← ADD
-    r"|सुपर\s*फासफेट|super\s*phosphate|SSP"         # ← ADD
-    r"|गोबर\s*की\s*खाद|FYM|vermicompost)"           # ← ADD
+    r"|ह्यूमिक\s*एसिड|humic\s*acid"
+    r"|सुपर\s*फासफेट|super\s*phosphate|SSP"
+    r"|गोबर\s*की\s*खाद|FYM|vermicompost)"
     r"(?:\s+\d+(?:\.\d+)?(?:\s*%|w/w)?(?:\s*\w+)?)?"
     r"(?:\s+\d+(?:[,\-]\d+)?\s*(?:kg|g|किलो|ग्राम|ml|एमएल|टन|liter|litre|ली)"
     r"(?:\s*(?:per|प्रति)\s*\w+)?)?",
     re.IGNORECASE
 )
+
 _PESTICIDE_BLACKLIST = re.compile(
     r"^(farmer|किसान|crop|फसल|plant|पौधा|leaf|पत्त|control|नियंत्रण"
     r"|spray|छिड़काव|water|पानी|soil|मिट्टी|growth|बढ़वार|management"
@@ -551,24 +336,29 @@ _PESTICIDE_BLACKLIST = re.compile(
     re.IGNORECASE
 )
 
-def extract_pesticide(kcc_ans: str) -> str:
-    """
-    Extract pesticide/agrochemical mentions from KccAns (answer) text only.
-    Uses tighter regex requiring formulation or brand anchor to avoid 
-    capturing whole sentences.
-    """
-    if not isinstance(kcc_ans, str) or not kcc_ans.strip():
+def _is_latin(text: str) -> bool:
+    return sum(1 for c in text if ord(c) < 591) / max(len(text), 1) > 0.8
+
+def normalize(text: str) -> str:
+    text = text.lower()
+    text = re.sub(r"[^\w\s\u0900-\u097F\u0A00-\u0A7F]", " ", text)
+    text = re.sub(r"\s+", " ", text)
+    return text.strip()
+
+HINDI_SUFFIXES  = re.compile(
+    r"(ों|ओं|ियों|ियाँ|िया|ियां|ें|एं|ाएं|ाओं|वाला|वाली|वाले|कर|ने|में|का|की|के|को|से|पर|ना|नी|नें)$"
+)
+PUNJABI_SUFFIXES = re.compile(r"(ਾਂ|ੀਆਂ|ੇ|ਵਾਲਾ|ਵਾਲੀ|ਵਾਲੇ|ਦਾ|ਦੀ|ਦੇ|ਨੂੰ|ਤੋਂ|ਵਿੱਚ)$")
+
+def _stem(word: str) -> str:
+    w = HINDI_SUFFIXES.sub("", word.strip())
+    w = PUNJABI_SUFFIXES.sub("", w.strip())
+    return w
+
+def extract_pesticide(text: str) -> str:
+    if not isinstance(text, str) or not text.strip():
         return ""
-
-    # Only process the answer part
-    if "[ANS]" in kcc_ans:
-        _, text = kcc_ans.split("[ANS]", 1)
-    else:
-        text = kcc_ans
-
-    found = []
-    seen  = set()
-
+    found, seen = [], set()
     for pattern in (_PESTICIDE_NAMED, _PESTICIDE_LATIN):
         for m in pattern.finditer(text):
             span = m.group(0).strip()
@@ -581,68 +371,210 @@ def extract_pesticide(kcc_ans: str) -> str:
             if norm not in seen:
                 seen.add(norm)
                 found.append(span)
-
     for m in _FERTILIZER.finditer(text):
         span = m.group(0).strip()
         norm = re.sub(r"\s+", " ", span.lower())
         if norm not in seen and len(span) >= 2:
             seen.add(norm)
             found.append(span)
-
     return " | ".join(found) if found else ""
 
-def suggest_pesticide(pest_names: list[str]) -> str:
-    return ""
+
+# ── Core match function ───────────────────────────────────────────────────────
+
+def _match_part(text: str, source: str = "") -> list[dict]:
+    if not text or not text.strip():
+        return []
+    text_orig = text
+    text_norm = normalize(text)
+    found = {}
+
+    # Layer A: Exact match
+    for entry in INDEX:
+        variant  = entry["variant"]
+        lang_key = entry["lang_key"]
+        key      = (variant, lang_key)
+        if key in found:
+            continue
+        if _is_latin(variant):
+            m = re.search(r"\b" + re.escape(variant) + r"\b", text_norm)
+            if m:
+                orig = re.search(r"\b" + re.escape(variant) + r"\b", text_orig, re.IGNORECASE)
+                found[key] = {**entry, "matched_original": orig.group(0) if orig else m.group(0),
+                               "confidence": 1.0, "method": "keyword", "source": source}
+        else:
+            text_lower = text_orig.lower()
+            if variant in text_lower:
+                idx_pos = text_lower.find(variant)
+                found[key] = {**entry,
+                               "matched_original": text_orig[idx_pos: idx_pos + len(variant)],
+                               "confidence": 1.0, "method": "keyword", "source": source}
+
+    # Layer B: Regex
+    for pest_name, pattern in _PEST_REGEX.items():
+        m = pattern.search(text_orig)
+        if m:
+            key = (pest_name.lower(), "regex")
+            if key not in found:
+                found[key] = {
+                    "variant": pest_name.lower(), "lang_key": "regex",
+                    "lang_tag": "en", "group": pest_name, "species": None,
+                    "scientific": None, "verified": "regex",
+                    "matched_original": m.group(0),
+                    "confidence": 1.0, "method": "regex", "source": source,
+                }
+
+    # Layer C: Indic stem match
+    tokens = text_orig.split()
+    for token in tokens:
+        if len(token) < 3:
+            continue
+        token_stem = _stem(token.lower())
+        if len(token_stem) < 3:
+            continue
+        for entry in INDEX:
+            variant  = entry["variant"]
+            lang_key = entry["lang_key"]
+            key      = (variant, lang_key)
+            if key in found or _is_latin(variant):
+                continue
+            variant_stem = _stem(variant)
+            if len(variant_stem) < 3:
+                continue
+            if token_stem == variant_stem:
+                found[key] = {**entry, "matched_original": token,
+                               "confidence": 0.95, "method": "keyword_stem", "source": source}
+
+    # Layer D: Fuzzy (Latin only)
+    words = text_norm.split()
+    for word in words:
+        if word.isnumeric() or len(word) < MIN_WORD_LEN:
+            continue
+        for entry in INDEX:
+            variant  = entry["variant"]
+            lang_key = entry["lang_key"]
+            key      = (variant, lang_key)
+            if key in found or len(variant) < MIN_WORD_LEN or not _is_latin(variant):
+                continue
+            score = fuzz.ratio(word, variant)
+            if score >= FUZZ_THRESHOLD:
+                orig = re.search(r"\b" + re.escape(word) + r"\b", text_orig, re.IGNORECASE)
+                found[key] = {**entry,
+                               "matched_original": orig.group(0) if orig else word,
+                               "confidence": round(score / 100, 2),
+                               "method": "fuzzy", "source": source}
+
+    return list(found.values())
+
+
+def _extract_pests_from_text(text: str) -> dict:
+    if not isinstance(text, str) or not text.strip():
+        return {"pest": "", "evidence": "", "lang_detected": "",
+                "confidence": 0.0, "extraction_source": "", "detection_method": ""}
+    matches = _match_part(text, source="input")
+    if not matches:
+        return {"pest": "", "evidence": "", "lang_detected": "",
+                "confidence": 0.0, "extraction_source": "", "detection_method": ""}
+    matches_sorted = sorted(matches, key=lambda x: x["confidence"], reverse=True)
+    seen_words, pest_parts = set(), []
+    for m in matches_sorted:
+        word = m["matched_original"]
+        if word.lower() not in seen_words:
+            seen_words.add(word.lower())
+            pest_parts.append(word)
+    best     = matches_sorted[0]
+    evidence = " | ".join(dict.fromkeys(m["matched_original"] for m in matches_sorted))
+    return {
+        "pest":              " | ".join(pest_parts),
+        "evidence":          evidence,
+        "lang_detected":     best["lang_tag"],
+        "confidence":        best["confidence"],
+        "extraction_source": best["method"],
+        "detection_method":  f"{best['method']}:{best['lang_key']}",
+    }
+
+
+# ── Columns to drop (redundant) ───────────────────────────────────────────────
+COLS_TO_DROP = [
+    "text_english_google",
+    "pesticide_detail",
+    "pesticide",
+    "pest",
+    "is_pest_relevant",
+    "lang_detected",
+    "pest_final",
+]
+
+
+# ── Main stage 2 runner ───────────────────────────────────────────────────────
 
 def run_stage2(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    FIX: Rows where stage2 found at least one pest get status = "partial"
-    so that stage3 (LLM) can:
-      1. Find additional pests missed by keyword (e.g. तना मक्खी after सफेद मक्खी)
-      2. Fill pesticide_detail with structured JSON
-      3. Enrich symptoms
-
-    Only rows where NOTHING at all was found go to "no_match" for full LLM extraction.
-    Rows with no pest AND no pesticide AND no symptom → "no_match".
-    """
     df = df.copy()
-    if "detection_method" not in df.columns:
-        df["detection_method"] = ""
-    if "symptoms" not in df.columns:
-        df["symptoms"] = ""
 
-    kcc_ans_col = df["KccAns"].fillna("").astype(str)
+    new_cols = [
+        "pest_QueryText", "pest_KccAns", "pest_text_english_google",
+        "pesticide_KccAns", "pesticide_text_english_google",
+        "keyword_match", "symptoms",
+        "evidence", "confidence", "extraction_source", "detection_method",
+        "processing_status",
+    ]
+    for col in new_cols:
+        if col not in df.columns:
+            df[col] = ""
+
+    # Drop redundant columns
+    for col in COLS_TO_DROP:
+        if col in df.columns:
+            df.drop(columns=[col], inplace=True)
 
     for idx, row in df.iterrows():
-        if not row.get("is_pest_relevant", False):
+        if not row.get("is_pest_relevant", True):
+            df.at[idx, "processing_status"] = "skipped"
             continue
         try:
-            text      = str(row.get("text", ""))
-            kcc_ans   = kcc_ans_col.loc[idx]
-            result    = extract_pests(text)
-            # Extract pesticide from ANSWER only (pass kcc_ans directly — it has no [ANS] tag)
-            pesticide = extract_pesticide(kcc_ans)
-            symptoms  = extract_symptoms(text)
+            query_text  = str(row.get("QueryText", "") or "")
+            kcc_ans     = str(row.get("KccAns", "") or "")
+            google_text = str(row.get("KccAns_text_english_google", "") or "")
+            # text column = QueryText + [ANS] + KccAns (built in ingest)
+            text_col    = str(row.get("text", "") or f"{query_text} [ANS] {kcc_ans}")
 
-            if pesticide:
-                df.at[idx, "pesticide"] = pesticide
-                df.at[idx, "pesticide_detail"] = json.dumps(
-                    [{"full_text": p.strip(), "active_ingredient": p.strip().split()[0],
-                    "formulation": "", "brand_names": [], "dose": ""}
-                    for p in pesticide.split("|") if p.strip()],
-                    ensure_ascii=False
-                )
-            if symptoms:
-                df.at[idx, "symptoms"] = symptoms
+            # ── Pest per source ───────────────────────────────────────────────
+            res_query  = _extract_pests_from_text(query_text)
+            res_kcc    = _extract_pests_from_text(kcc_ans)
+            res_google = _extract_pests_from_text(google_text)
 
-            if result["pest"]:
-                df.at[idx, "pest"]              = result["pest"]
-                df.at[idx, "evidence"]          = result["evidence"]
-                df.at[idx, "lang_detected"]     = result["lang_detected"]
-                df.at[idx, "confidence"]        = result["confidence"]
-                df.at[idx, "extraction_source"] = result["extraction_source"]
-                df.at[idx, "detection_method"]  = result["detection_method"]
-                # FIX: "partial" not "processed" — let LLM enrich
+            df.at[idx, "pest_QueryText"]           = res_query["pest"]
+            df.at[idx, "pest_KccAns"]              = res_kcc["pest"]
+            df.at[idx, "pest_text_english_google"] = res_google["pest"]
+
+            # ── Pesticide per source ──────────────────────────────────────────
+            df.at[idx, "pesticide_KccAns"]              = extract_pesticide(kcc_ans)
+            df.at[idx, "pesticide_text_english_google"] = extract_pesticide(google_text)
+
+            # ── keyword_match: all evidence merged ────────────────────────────
+            all_ev, seen_ev, unique_ev = [], set(), []
+            for res in (res_query, res_kcc, res_google):
+                if res["evidence"]:
+                    for phrase in res["evidence"].split("|"):
+                        phrase = phrase.strip()
+                        if phrase:
+                            all_ev.append(phrase)
+            for ev in all_ev:
+                if ev.lower() not in seen_ev:
+                    seen_ev.add(ev.lower())
+                    unique_ev.append(ev)
+            df.at[idx, "keyword_match"] = " | ".join(unique_ev)
+
+            # ── Symptoms: ONLY from text column, bilingual ────────────────────
+            df.at[idx, "symptoms"] = extract_symptoms(text_col)
+
+            # ── Metadata: best across sources ─────────────────────────────────
+            best_res = max([res_query, res_kcc, res_google], key=lambda r: r["confidence"])
+            if best_res["pest"]:
+                df.at[idx, "evidence"]          = best_res["evidence"]
+                df.at[idx, "confidence"]        = best_res["confidence"]
+                df.at[idx, "extraction_source"] = best_res["extraction_source"]
+                df.at[idx, "detection_method"]  = best_res["detection_method"]
                 df.at[idx, "processing_status"] = "partial"
             else:
                 df.at[idx, "processing_status"] = "no_match"
@@ -651,23 +583,20 @@ def run_stage2(df: pd.DataFrame) -> pd.DataFrame:
             df.at[idx, "processing_status"] = f"error: {e}"
 
     vc = df["processing_status"].value_counts()
-    print(f"\n[extract] Status:")
+    print(f"\n[stage2] Status breakdown:")
     for s, c in vc.items():
-        print(f"  {s:<25} {c}")
-    print(f"[extract] Rows going to LLM (no_match + partial): "
-          f"{(df['processing_status'].isin(['no_match','partial'])).sum()}")
+        print(f"  {s:<30} {c}")
+    print(f"[stage2] Rows going to LLM: "
+          f"{(df['processing_status'].isin(['no_match', 'partial'])).sum()}")
     return df
- 
- 
+
 if __name__ == "__main__":
     from ingest import load
-    df = load("MADHYA PRADESH_2025_07_0038.xlsx")
+    df = load("Punjab_2024/1.csv")
     df = run_stage2(df)
-    hits = df[df["pest"] != ""][
-        ["pest","evidence","lang_detected","detection_method",
-         "pesticide","confidence"]
-    ]
-    print(hits.head(15).to_string(max_colwidth=45))
-    print(f"\nTotal rows: {len(df)}")
-    print(f"Rows with pests found (stage2): {(df['pest'] != '').sum()}")
-    print(f"Rows flagged for LLM (stage3):  {df['is_pest_relevant'].sum()}")
+    cols = ["pest_QueryText", "pest_KccAns", "pest_text_english_google",
+            "pesticide_KccAns", "pesticide_text_english_google", "keyword_match"]
+    print(df[cols].head(15).to_string(max_colwidth=50))
+    print(f"\nTotal rows:                  {len(df)}")
+    print(f"Rows with any pest found:    {(df['pest_KccAns'] != '').sum()}")
+    print(f"Rows with any pesticide found: {(df['pesticide_KccAns'] != '').sum()}")

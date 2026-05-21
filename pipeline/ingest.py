@@ -67,40 +67,65 @@ ALWAYS_PEST_QUERY_TYPES = {
 }
 
 PEST_HINT_KEYWORDS = [
-    # English
-    r"\bpest\b", r"\binsect\b", r"\bdisease\b", r"\bfungus\b", r"\bfungal\b",
-    r"\bblight\b", r"\bwilt\b", r"\baphid\b", r"\barmyworm\b", r"\bborer\b",
-    r"\blarva\b", r"\blarv", r"\bweevil\b", r"\bwhitefly\b", r"\bnematode\b",
-    r"\brust\b", r"\bmite\b", r"\bthrips?\b", r"\brot\b", r"\bscab\b",
-    r"\bleaf\s*(spot|curl|miner|hopper)", r"\bstem\s*borer\b",
+    # ---------------- ENGLISH ----------------
+    r"\bpest(s)?\b", r"\binsect(s)?\b", r"\bdisease(s)?\b",
+    r"\bfung(us|al)\b", r"\bblight\b", r"\bwilt\b", r"\brot\b",
+    r"\brust\b", r"\bscab\b", r"\bmildew\b",
 
-    # Hindi
-    r"इल्ली", r"कीट", r"रोग", r"फफूंद", r"माहू", r"एफिड",
-    r"झुलसा", r"उकठा", r"चेपा", r"तना\s*छेदक",r"सैनिक\s*कीट",   # armyworm (Hindi)
-    r"फॉल\s*आर्मीवर्म", 
+    # Common pests
+    r"\baphid(s)?\b", r"\barmyworm(s)?\b", r"\bfall\s*armyworm\b",
+    r"\bborer(s)?\b", r"\bstem\s*borer(s)?\b",
+    r"\blarva(e)?\b", r"\bgrub(s)?\b",
+    r"\bweevil(s)?\b", r"\bwhitefly\b", r"\bwhite\s*fly\b",
+    r"\bnematode(s)?\b", r"\bmite(s)?\b", r"\bthrips?\b",
+    r"\bjassid(s)?\b", r"\bleaf\s*hopper(s)?\b",
+    r"\btermite(s)?\b", r"\bcutworm(s)?\b",
 
-    # Punjabi (Gurmukhi)
-    r"ਕੀੜਾ", r"ਕੀੜੇ", r"ਕੀਟ",              # pest/insect
-    r"ਬਿਮਾਰੀ", r"ਰੋਗ",                    # disease
-    r"ਫਫੂੰਦ", r"ਫੰਗਸ",                    # fungus
-    r"ਸੁੰਡ",                              # larva/caterpillar (very common)
-    r"ਮਾਹੂ", r"ਚੇਪਾ",                     # aphid (shared with Hindi)
-    r"ਤਨਾ\s*ਛੇਦਕ",                       # stem borer
-    r"ਪੱਤਾ\s*(ਦਾਗ|ਮੁੜਨਾ|ਖਾਣ ਵਾਲਾ)",     # leaf spot / curl / miner
-    r"ਝੁਲਸਾ",                            # blight
-    r"ਸੜਨ",                              # rot
-    r"ਕਾਲਾ\s*ਜ਼ੰਗ",                      # rust (literal: black rust)
-    
-    # Punjabi (Romanized / informal typing)
-    r"keeda", r"keere", r"keet",
+    # Leaf/root patterns
+    r"\bleaf\s*(spot|curl|miner|folder|roller|hopper)",
+    r"\broot\s*(rot|grub|worm|pest|disease)",
+
+    # ---------------- HINDI ----------------
+    r"इल्ली", r"सुंडी", r"कीट", r"कीड़े?", r"रोग",
+    r"फफूंद", r"फफूंदी", r"माहू", r"एफिड", r"चेपा",
+    r"झुलसा", r"उकठा", r"सड़न", r"कुड़न",
+    r"तना\s*छेदक", r"फल\s*छेदक",
+    r"सैनिक\s*कीट", r"फॉल\s*आर्मीवर्म",
+    r"दीमक", r"जड़\s*सड़न", r"पत्ती\s*(दाग|मुड़ना|लपेटक)",
+
+    # White grub variants
+    r"सफेद\s*गिडार", r"गिडार", r"सफेद\s*इल्ली",
+
+    # ---------------- PUNJABI (GURMUKHI) ----------------
+    r"ਕੀੜਾ", r"ਕੀੜੇ", r"ਕੀਟ",
+    r"ਬਿਮਾਰੀ", r"ਰੋਗ",
+    r"ਫਫੂੰਦ", r"ਫੰਗਸ",
+    r"ਸੁੰਡ", r"ਸੁੰਡੀ",
+    r"ਮਾਹੂ", r"ਚੇਪਾ",
+    r"ਤਨਾ\s*ਛੇਦਕ", r"ਫਲ\s*ਛੇਦਕ",
+    r"ਪੱਤਾ\s*(ਦਾਗ|ਮੁੜਨਾ|ਖਾਣ ਵਾਲਾ|ਲਪੇਟਕ)",
+    r"ਝੁਲਸਾ", r"ਸੜਨ",
+    r"ਦੀਮਕ",
+    r"ਜੜ\s*ਸੜਨ",
+
+    # ---------------- ROMAN HINDI / PUNJABI ----------------
+    r"keeda", r"keede?", r"keet",
     r"bimari", r"rog",
     r"fungus", r"fafund",
-    r"sund", r"mahun?", r"chepa",
-    r"tana\s*chedak",
-    
-    r"root\s*(insect|grub|worm|pest)",   # root grub queries
-    r"सफेद\s*गिडार",                    # white grub (Hindi)
-    r"गिडार",
+    r"sundi?", r"sund",
+    r"mahun?", r"mahu", r"aphid",
+    r"chepa",
+    r"tana\s*chedak", r"phal\s*chedak",
+    r"dimak",
+    r"jad\s*sadan",
+
+    # Mixed farmer-style queries
+    r"patti\s*(daag|mur|lapet)",
+    r"patta\s*(curl|spot|roll)",
+
+    # ---------------- EXTRA SIGNAL WORDS ----------------
+    r"\battack\b", r"\binfest(ed|ation)?\b",
+    r"\bdamage\b", r"\bcontrol\b", r"\bspray\b",
 ]
 
 HARD_SKIP_PATTERNS = re.compile(
@@ -126,7 +151,14 @@ OUTPUT_COLS = {
     "detection_method":  "",        # keyword:hindi_devanagari | llm:symptom → ... | etc
     "processing_status": "pending", # pending | processed | skipped | error
 }
+# Cross-file duplicate tracking — persists across multiple load() calls in a batch run
+_SEEN_QUERY_ANSWER_PAIRS: set[tuple[str, str]] = set()
 
+def reset_dedup_cache():
+    """Call this between independent batch runs if needed."""
+    global _SEEN_QUERY_ANSWER_PAIRS
+    _SEEN_QUERY_ANSWER_PAIRS = set()
+    
 def load(file_path: str | Path) -> pd.DataFrame:
     file_path = Path(file_path)
  
@@ -151,14 +183,31 @@ def load(file_path: str | Path) -> pd.DataFrame:
     for col, default in OUTPUT_COLS.items():
         if col not in df.columns:
             df[col] = default
- 
-    df.loc[~df["is_pest_relevant"], "processing_status"] = "skipped"
- 
+  
     n_relevant = int(df["is_pest_relevant"].sum())
     n_total    = len(df)
     print(f"[ingest] {n_relevant}/{n_total} rows pest-relevant "
           f"({100*n_relevant/n_total:.1f}%)")
-    print(f"[ingest] {n_total - n_relevant} rows marked 'skipped'")
+    print(f"[ingest] {n_total - n_relevant} rows dropped (not pest-relevant)")
+    df = df[df["is_pest_relevant"]].copy()
+    df.reset_index(drop=True, inplace =True)
+    
+    # Cross-file duplicate removal — checks against all previously loaded files too
+    n_before_dedup = len(df)
+    
+    def _is_new(row):
+        key = (str(row["QueryText"]).strip(), str(row["KccAns"]).strip())
+        if key in _SEEN_QUERY_ANSWER_PAIRS:
+            return False
+        _SEEN_QUERY_ANSWER_PAIRS.add(key)
+        return True
+
+    mask = df.apply(_is_new, axis=1)
+    df   = df[mask].reset_index(drop=True)
+    n_dropped_dedup = n_before_dedup - len(df)
+    print(f"[ingest] {n_dropped_dedup} duplicate (query, answer) pairs dropped "
+          f"(cross-file seen set size: {len(_SEEN_QUERY_ANSWER_PAIRS)})")
+    print(f"[ingest] {len(df)} rows remaining after dedup")
     return df
 
 def _is_pest_relevant(row: pd.Series) -> bool:
@@ -199,7 +248,7 @@ def save_output(df: pd.DataFrame, original_path: str | Path,
 
 if __name__ == "__main__":
     import sys
-    path = 'MADHYA PRADESH_2025_07_0038.xlsx'
+    path = 'stage0_output.csv'
     df = load(path)
 
     print("\n── Sample of processed rows ──")
